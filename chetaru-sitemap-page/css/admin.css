@@ -1,0 +1,43 @@
+/* Welcome panel: three-column horizontal layout */
+.wfsp-admin .welcome-panel-column-container {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    float: none !important;
+    gap: 0;
+}
+
+/* Each column: override WP's inner flex so content stacks vertically */
+.wfsp-admin .welcome-panel-column {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 28px;
+    box-sizing: border-box;
+}
+
+.wfsp-admin .welcome-panel-column.welcome-panel-last {
+    padding-right: 0;
+}
+
+/* Welcome panel: shortcode code badges */
+.wfsp-admin .welcome-panel-column code {
+    display: block;
+    padding: 5px 10px;
+    margin: 4px 0;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* "Developed by" column CTA button */
+.wfsp-admin .welcome-panel-last .button-primary {
+    margin-top: 8px;
+}
