@@ -8,22 +8,22 @@ $post_types  = get_post_types( [ 'public' => true, '_builtin' => false ], 'objec
 $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objects' );
 ?>
 <div class="wrap wfsp-admin">
-    <h1><?php esc_html_e( 'Chetaru Sitemap Page', 'chetaru-sitemap-page' ); ?></h1>
+    <h1><?php esc_html_e( 'Chetaru Sitemap Page', 'ct-sitemap-page' ); ?></h1>
 
     <div class="welcome-panel" style="margin-top:20px;">
         <div class="welcome-panel-content">
-            <h2><?php esc_html_e( 'Quick Start', 'chetaru-sitemap-page' ); ?></h2>
+            <h2><?php esc_html_e( 'Quick Start', 'ct-sitemap-page' ); ?></h2>
             <div class="welcome-panel-column-container">
 
                 <div class="welcome-panel-column">
-                    <h3><?php esc_html_e( 'Full Sitemap', 'chetaru-sitemap-page' ); ?></h3>
-                    <p><?php esc_html_e( 'Place this shortcode on any page to display a complete sitemap:', 'chetaru-sitemap-page' ); ?></p>
+                    <h3><?php esc_html_e( 'Full Sitemap', 'ct-sitemap-page' ); ?></h3>
+                    <p><?php esc_html_e( 'Place this shortcode on any page to display a complete sitemap:', 'ct-sitemap-page' ); ?></p>
                     <p><code>[ct_sitemap_page]</code></p>
                 </div>
 
                 <div class="welcome-panel-column">
-                    <h3><?php esc_html_e( 'Specific Content', 'chetaru-sitemap-page' ); ?></h3>
-                    <p><?php esc_html_e( 'Display only a specific content type:', 'chetaru-sitemap-page' ); ?></p>
+                    <h3><?php esc_html_e( 'Specific Content', 'ct-sitemap-page' ); ?></h3>
+                    <p><?php esc_html_e( 'Display only a specific content type:', 'ct-sitemap-page' ); ?></p>
                     <code>[ct_sitemap_page only="page"]</code><br>
                     <code>[ct_sitemap_page only="post"]</code><br>
                     <code>[ct_sitemap_page only="category"]</code><br>
@@ -34,15 +34,15 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                 </div>
 
                 <div class="welcome-panel-column welcome-panel-last">
-                    <h3><?php esc_html_e( 'Developed by', 'chetaru-sitemap-page' ); ?></h3>
+                    <h3><?php esc_html_e( 'Developed by', 'ct-sitemap-page' ); ?></h3>
                     <p>
                         <a href="https://www.chetaru.com/" target="_blank" rel="noopener noreferrer">
                             <strong>Chetaru Team</strong>
                         </a>
                     </p>
-                    <p><?php esc_html_e( 'For support and more WordPress solutions, visit chetaru.com.', 'chetaru-sitemap-page' ); ?></p>
+                    <p><?php esc_html_e( 'For support and more WordPress solutions, visit chetaru.com.', 'ct-sitemap-page' ); ?></p>
                     <a href="https://www.chetaru.com/" target="_blank" rel="noopener noreferrer" class="button button-primary">
-                        <?php esc_html_e( 'Visit Chetaru', 'chetaru-sitemap-page' ); ?>
+                        <?php esc_html_e( 'Visit Chetaru', 'ct-sitemap-page' ); ?>
                     </a>
                 </div>
 
@@ -51,7 +51,7 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
     </div>
 
     <form method="post" action="options.php">
-        <?php settings_fields( 'chetaru-sitemap-page' ); ?>
+        <?php settings_fields( 'ct-sitemap-page' ); ?>
 
         <?php wfsp_render_tabs(); ?>
 
@@ -64,19 +64,19 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                         <!-- Postbox: General -->
                         <div class="postbox">
-                            <h2 class="hndle"><span><?php esc_html_e( 'General Settings', 'chetaru-sitemap-page' ); ?></span></h2>
+                            <h2 class="hndle"><span><?php esc_html_e( 'General Settings', 'ct-sitemap-page' ); ?></span></h2>
                             <div class="inside">
                                 <table class="form-table">
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Link attributes', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Link attributes', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <label>
                                                 <input type="checkbox" name="wfsp_add_nofollow" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_add_nofollow', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Add a nofollow attribute to the links', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Add a nofollow attribute to the links', 'ct-sitemap-page' ); ?>
                                             </label>
                                             <p class="description">
-                                                <?php esc_html_e( 'Note: Adding nofollow to your sitemap links may negatively affect internal link equity. Leave unchecked unless you have a specific reason.', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Note: Adding nofollow to your sitemap links may negatively affect internal link equity. Leave unchecked unless you have a specific reason.', 'ct-sitemap-page' ); ?>
                                             </p>
                                         </td>
                                     </tr>
@@ -86,25 +86,25 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                         <!-- Postbox: Post Display Template -->
                         <div class="postbox">
-                            <h2 class="hndle"><span><?php esc_html_e( 'Post Display Template', 'chetaru-sitemap-page' ); ?></span></h2>
+                            <h2 class="hndle"><span><?php esc_html_e( 'Post Display Template', 'ct-sitemap-page' ); ?></span></h2>
                             <div class="inside">
-                                <p><?php esc_html_e( 'Customize how each post appears in the sitemap using these placeholders:', 'chetaru-sitemap-page' ); ?></p>
+                                <p><?php esc_html_e( 'Customize how each post appears in the sitemap using these placeholders:', 'ct-sitemap-page' ); ?></p>
                                 <ul style="list-style:disc;margin-left:20px;">
-                                    <li><code>{title}</code> &mdash; <?php esc_html_e( 'Post title', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{permalink}</code> &mdash; <?php esc_html_e( 'Post URL', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{year}</code> &mdash; <?php esc_html_e( 'Publication year (e.g. 2025)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{monthnum}</code> &mdash; <?php esc_html_e( 'Month number (e.g. 05)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{day}</code> &mdash; <?php esc_html_e( 'Day (e.g. 28)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{hour}</code> &mdash; <?php esc_html_e( 'Hour (e.g. 15)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{minute}</code> &mdash; <?php esc_html_e( 'Minute (e.g. 43)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{second}</code> &mdash; <?php esc_html_e( 'Second (e.g. 33)', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{post_id}</code> &mdash; <?php esc_html_e( 'Post ID', 'chetaru-sitemap-page' ); ?></li>
-                                    <li><code>{category}</code> &mdash; <?php esc_html_e( 'Primary category name', 'chetaru-sitemap-page' ); ?></li>
+                                    <li><code>{title}</code> &mdash; <?php esc_html_e( 'Post title', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{permalink}</code> &mdash; <?php esc_html_e( 'Post URL', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{year}</code> &mdash; <?php esc_html_e( 'Publication year (e.g. 2025)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{monthnum}</code> &mdash; <?php esc_html_e( 'Month number (e.g. 05)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{day}</code> &mdash; <?php esc_html_e( 'Day (e.g. 28)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{hour}</code> &mdash; <?php esc_html_e( 'Hour (e.g. 15)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{minute}</code> &mdash; <?php esc_html_e( 'Minute (e.g. 43)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{second}</code> &mdash; <?php esc_html_e( 'Second (e.g. 33)', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{post_id}</code> &mdash; <?php esc_html_e( 'Post ID', 'ct-sitemap-page' ); ?></li>
+                                    <li><code>{category}</code> &mdash; <?php esc_html_e( 'Primary category name', 'ct-sitemap-page' ); ?></li>
                                 </ul>
                                 <table class="form-table" style="margin-top:10px;">
                                     <tr>
                                         <th scope="row">
-                                            <label for="wfsp_posts_by_category"><?php esc_html_e( 'Template', 'chetaru-sitemap-page' ); ?></label>
+                                            <label for="wfsp_posts_by_category"><?php esc_html_e( 'Template', 'ct-sitemap-page' ); ?></label>
                                         </th>
                                         <td>
                                             <textarea
@@ -117,12 +117,12 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Multiple categories', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Multiple categories', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <label>
                                                 <input type="checkbox" name="wfsp_is_display_post_multiple_time" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_is_display_post_multiple_time', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Display a post in each category it belongs to (if it has multiple categories)', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Display a post in each category it belongs to (if it has multiple categories)', 'ct-sitemap-page' ); ?>
                                             </label>
                                         </td>
                                     </tr>
@@ -132,12 +132,12 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                         <!-- Postbox: Exclusions -->
                         <div class="postbox">
-                            <h2 class="hndle"><span><?php esc_html_e( 'Exclude from Sitemap', 'chetaru-sitemap-page' ); ?></span></h2>
+                            <h2 class="hndle"><span><?php esc_html_e( 'Exclude from Sitemap', 'ct-sitemap-page' ); ?></span></h2>
                             <div class="inside">
                                 <table class="form-table">
                                     <tr>
                                         <th scope="row">
-                                            <label for="wfsp_exclude_pages"><?php esc_html_e( 'Exclude by ID', 'chetaru-sitemap-page' ); ?></label>
+                                            <label for="wfsp_exclude_pages"><?php esc_html_e( 'Exclude by ID', 'ct-sitemap-page' ); ?></label>
                                         </th>
                                         <td>
                                             <input type="text"
@@ -146,38 +146,38 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                                                 value="<?php echo esc_attr( get_option( 'wfsp_exclude_pages', '' ) ); ?>"
                                                 class="regular-text"
                                                 placeholder="1, 23, 45">
-                                            <p class="description"><?php esc_html_e( 'Enter comma-separated post or page IDs to exclude.', 'chetaru-sitemap-page' ); ?></p>
+                                            <p class="description"><?php esc_html_e( 'Enter comma-separated post or page IDs to exclude.', 'ct-sitemap-page' ); ?></p>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Exclude built-in types', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Exclude built-in types', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <label style="display:block;margin-bottom:5px;">
                                                 <input type="checkbox" name="wfsp_exclude_cpt_page" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_exclude_cpt_page', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Pages', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Pages', 'ct-sitemap-page' ); ?>
                                             </label>
                                             <label style="display:block;margin-bottom:5px;">
                                                 <input type="checkbox" name="wfsp_exclude_cpt_post" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_exclude_cpt_post', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Posts', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Posts', 'ct-sitemap-page' ); ?>
                                             </label>
                                             <label style="display:block;margin-bottom:5px;">
                                                 <input type="checkbox" name="wfsp_exclude_cpt_archive" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_exclude_cpt_archive', '1' ) ); ?>>
-                                                <?php esc_html_e( 'Archives', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Archives', 'ct-sitemap-page' ); ?>
                                             </label>
                                             <label style="display:block;">
                                                 <input type="checkbox" name="wfsp_exclude_cpt_author" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_exclude_cpt_author', '1' ) ); ?>>
-                                                <?php esc_html_e( 'Authors', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Authors', 'ct-sitemap-page' ); ?>
                                             </label>
                                         </td>
                                     </tr>
 
                                     <?php if ( ! empty( $post_types ) ) : ?>
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Exclude custom post types', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Exclude custom post types', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <?php foreach ( $post_types as $pt_slug => $pt_obj ) :
                                                 $option_key = 'wfsp_exclude_cpt_' . sanitize_key( $pt_slug );
@@ -195,7 +195,7 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                                     <?php if ( ! empty( $taxonomies ) ) : ?>
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Exclude custom taxonomies', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Exclude custom taxonomies', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <?php foreach ( $taxonomies as $tax_slug => $tax_obj ) :
                                                 $option_key = 'wfsp_exclude_taxonomy_' . sanitize_key( $tax_slug );
@@ -212,12 +212,12 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                                     <?php endif; ?>
 
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Password-protected content', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Password-protected content', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <label>
                                                 <input type="checkbox" name="wfsp_is_exclude_password_protected" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_is_exclude_password_protected', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Exclude password-protected content from the sitemap', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Exclude password-protected content from the sitemap', 'ct-sitemap-page' ); ?>
                                             </label>
                                         </td>
                                     </tr>
@@ -227,16 +227,16 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                         <!-- Postbox: Branding -->
                         <div class="postbox">
-                            <h2 class="hndle"><span><?php esc_html_e( 'Branding', 'chetaru-sitemap-page' ); ?></span></h2>
+                            <h2 class="hndle"><span><?php esc_html_e( 'Branding', 'ct-sitemap-page' ); ?></span></h2>
                             <div class="inside">
                                 <table class="form-table">
                                     <tr>
-                                        <th scope="row"><?php esc_html_e( 'Chetaru link', 'chetaru-sitemap-page' ); ?></th>
+                                        <th scope="row"><?php esc_html_e( 'Chetaru link', 'ct-sitemap-page' ); ?></th>
                                         <td>
                                             <label>
                                                 <input type="checkbox" name="wfsp_is_display_copyright" value="1"
                                                     <?php checked( '1', get_option( 'wfsp_is_display_copyright', '0' ) ); ?>>
-                                                <?php esc_html_e( 'Display a "Chetaru" link at the bottom of the sitemap', 'chetaru-sitemap-page' ); ?>
+                                                <?php esc_html_e( 'Display a "Chetaru" link at the bottom of the sitemap', 'ct-sitemap-page' ); ?>
                                             </label>
                                         </td>
                                     </tr>
@@ -250,59 +250,59 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                         <!-- How to use tab -->
                         <div class="postbox">
-                            <h2 class="hndle"><span><?php esc_html_e( 'Shortcode Reference', 'chetaru-sitemap-page' ); ?></span></h2>
+                            <h2 class="hndle"><span><?php esc_html_e( 'Shortcode Reference', 'ct-sitemap-page' ); ?></span></h2>
                             <div class="inside">
                                 <table class="widefat striped">
                                     <thead>
                                         <tr>
-                                            <th><?php esc_html_e( 'Shortcode', 'chetaru-sitemap-page' ); ?></th>
-                                            <th><?php esc_html_e( 'Description', 'chetaru-sitemap-page' ); ?></th>
+                                            <th><?php esc_html_e( 'Shortcode', 'ct-sitemap-page' ); ?></th>
+                                            <th><?php esc_html_e( 'Description', 'ct-sitemap-page' ); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
                                             <td><code>[ct_sitemap_page]</code></td>
-                                            <td><?php esc_html_e( 'Full sitemap (all enabled content types)', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Full sitemap (all enabled content types)', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="page"]</code></td>
-                                            <td><?php esc_html_e( 'Pages only', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Pages only', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="page" sort="menu_order"]</code></td>
-                                            <td><?php esc_html_e( 'Pages sorted by menu order. Valid sort values: post_title, menu_order, post_date, post_modified, ID, post_author, post_name', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Pages sorted by menu order. Valid sort values: post_title, menu_order, post_date, post_modified, ID, post_author, post_name', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="post"]</code></td>
-                                            <td><?php esc_html_e( 'Posts grouped by category', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Posts grouped by category', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="post" sort="post_name" order="ASC"]</code></td>
-                                            <td><?php esc_html_e( 'Posts sorted by slug, ascending', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Posts sorted by slug, ascending', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="category"]</code></td>
-                                            <td><?php esc_html_e( 'Categories only', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Categories only', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="category" sort="count"]</code></td>
-                                            <td><?php esc_html_e( 'Categories sorted by post count', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Categories sorted by post count', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="tag"]</code></td>
-                                            <td><?php esc_html_e( 'Tags only', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Tags only', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="archive"]</code></td>
-                                            <td><?php esc_html_e( 'Monthly archives only', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Monthly archives only', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="author"]</code></td>
-                                            <td><?php esc_html_e( 'Authors only', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Authors only', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only="author" sort="post_count"]</code></td>
-                                            <td><?php esc_html_e( 'Authors sorted by post count', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Authors sorted by post count', 'ct-sitemap-page' ); ?></td>
                                         </tr>
 
                                         <?php foreach ( $post_types as $pt_slug => $pt_obj ) : ?>
@@ -312,7 +312,7 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                                                 <?php
                                                 printf(
                                                     /* translators: %s: custom post type label */
-                                                    esc_html__( '%s (custom post type) only', 'chetaru-sitemap-page' ),
+                                                    esc_html__( '%s (custom post type) only', 'ct-sitemap-page' ),
                                                     esc_html( $pt_obj->labels->name )
                                                 );
                                                 ?>
@@ -327,7 +327,7 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                                                 <?php
                                                 printf(
                                                     /* translators: %s: taxonomy label */
-                                                    esc_html__( '%s (custom taxonomy) only', 'chetaru-sitemap-page' ),
+                                                    esc_html__( '%s (custom taxonomy) only', 'ct-sitemap-page' ),
                                                     esc_html( $tax_obj->labels->name )
                                                 );
                                                 ?>
@@ -337,15 +337,15 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
 
                                         <tr>
                                             <td><code>[ct_sitemap_page display_title="false"]</code></td>
-                                            <td><?php esc_html_e( 'Hide section headings', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Hide section headings', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page display_category_title_wording="false"]</code></td>
-                                            <td><?php esc_html_e( 'Hide "Category:" prefix on category headings', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Hide "Category:" prefix on category headings', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                         <tr>
                                             <td><code>[ct_sitemap_page only_private="true"]</code></td>
-                                            <td><?php esc_html_e( 'Display only private pages (requires user to be logged in)', 'chetaru-sitemap-page' ); ?></td>
+                                            <td><?php esc_html_e( 'Display only private pages (requires user to be logged in)', 'ct-sitemap-page' ); ?></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -359,24 +359,24 @@ $taxonomies  = get_taxonomies( [ 'public' => true, '_builtin' => false ], 'objec
                 <!-- Sidebar -->
                 <div id="postbox-container-1" class="postbox-container">
                     <div class="postbox">
-                        <h2 class="hndle"><span><?php esc_html_e( 'About', 'chetaru-sitemap-page' ); ?></span></h2>
+                        <h2 class="hndle"><span><?php esc_html_e( 'About', 'ct-sitemap-page' ); ?></span></h2>
                         <div class="inside" style="text-align:center;">
                             <p>
-                                <strong><?php esc_html_e( 'Chetaru Sitemap Page', 'chetaru-sitemap-page' ); ?></strong><br>
+                                <strong><?php esc_html_e( 'Chetaru Sitemap Page', 'ct-sitemap-page' ); ?></strong><br>
                                 <?php
                                 /* translators: %s: plugin version */
-                                printf( esc_html__( 'Version %s', 'chetaru-sitemap-page' ), esc_html( WFSP_VERSION ) );
+                                printf( esc_html__( 'Version %s', 'ct-sitemap-page' ), esc_html( WFSP_VERSION ) );
                                 ?>
                             </p>
                             <p>
-                                <?php esc_html_e( 'Developed by', 'chetaru-sitemap-page' ); ?><br>
+                                <?php esc_html_e( 'Developed by', 'ct-sitemap-page' ); ?><br>
                                 <a href="https://www.chetaru.com/" target="_blank" rel="noopener noreferrer">
                                     <strong>Chetaru Team</strong>
                                 </a>
                             </p>
                             <p>
                                 <a href="https://www.chetaru.com/" target="_blank" rel="noopener noreferrer" class="button">
-                                    <?php esc_html_e( 'Visit Chetaru', 'chetaru-sitemap-page' ); ?>
+                                    <?php esc_html_e( 'Visit Chetaru', 'ct-sitemap-page' ); ?>
                                 </a>
                             </p>
                         </div>

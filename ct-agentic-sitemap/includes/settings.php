@@ -97,7 +97,7 @@ function agentic_sitemap_admin_init() {
 	// Handle flush rewrite rules action
 	if ( isset( $_POST['agentic_sitemap_flush_rewrite'] ) && check_admin_referer( 'agentic_sitemap_flush_nonce' ) ) {
 		flush_rewrite_rules();
-		add_settings_error( 'agentic_sitemap_messages', 'agentic_sitemap_message', __( 'Rewrite rules flushed successfully.', 'chetaru-agentic-sitemap' ), 'success' );
+		add_settings_error( 'agentic_sitemap_messages', 'agentic_sitemap_message', __( 'Rewrite rules flushed successfully.', 'ct-agentic-sitemap' ), 'success' );
 	}
 }
 add_action( 'admin_init', 'agentic_sitemap_admin_init' );
