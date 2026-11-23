@@ -61,6 +61,15 @@ function agentic_sitemap_serve() {
 
 	header( 'Content-Type: ' . $map[ $type ][0] );
 	header( 'Cache-Control: max-age=3600' );
+	header( 'X-Content-Type-Options: nosniff' );
+
+	// Owner-written content (Settings > Agentic Sitemap > File Content) wins over the template.
+	$custom = agentic_sitemap_get_custom_content( $type );
+	if ( null !== $custom ) {
+		echo $custom; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- served as text/plain or text/markdown with nosniff.
+		exit;
+	}
+
 	include $map[ $type ][1];
 	exit;
 }

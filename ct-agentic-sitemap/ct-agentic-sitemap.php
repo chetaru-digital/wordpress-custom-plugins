@@ -3,7 +3,7 @@
  * Plugin Name: Agentic Sitemap
  * Plugin URI: https://www.chetaru.com/
  * Description: Serve AI/LLM discovery files (llms.txt, agents.md, sitemap) from any WordPress site with a configurable settings page.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Chetaru Team
  * Author URI: https://www.chetaru.com/
  * License: GPL-2.0+
@@ -18,11 +18,22 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'AGENTIC_SITEMAP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AGENTIC_SITEMAP_URL', plugin_dir_url( __FILE__ ) );
-define( 'AGENTIC_SITEMAP_VERSION', '1.0.0' );
+define( 'AGENTIC_SITEMAP_VERSION', '1.1.0' );
 
 require_once AGENTIC_SITEMAP_DIR . 'includes/settings.php';
+require_once AGENTIC_SITEMAP_DIR . 'includes/custom-content.php';
 require_once AGENTIC_SITEMAP_DIR . 'includes/rewrites.php';
 require_once AGENTIC_SITEMAP_DIR . 'includes/integrations.php';
+
+/**
+ * Add a "Settings" link next to Deactivate on the Plugins screen.
+ */
+function agentic_sitemap_action_links( $links ) {
+	$settings = '<a href="' . esc_url( admin_url( 'options-general.php?page=agentic-sitemap' ) ) . '">' . esc_html__( 'Settings', 'ct-agentic-sitemap' ) . '</a>';
+	array_unshift( $links, $settings );
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'agentic_sitemap_action_links' );
 
 function agentic_sitemap_activate() {
 	agentic_sitemap_rewrites();
