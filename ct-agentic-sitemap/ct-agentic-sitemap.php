@@ -3,7 +3,8 @@
  * Plugin Name: Agentic Sitemap
  * Plugin URI: https://www.chetaru.com/
  * Description: Serve AI/LLM discovery files (llms.txt, agents.md, sitemap) from any WordPress site with a configurable settings page.
- * Version: 1.2.0
+ * Version: 1.3.0
+ * Update URI: https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author: Chetaru Team
  * Author URI: https://www.chetaru.com/
  * License: GPL-2.0+
@@ -19,9 +20,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Dashboard updates from GitHub releases (this plugin is not on WordPress.org).
+require_once __DIR__ . '/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( __FILE__ );
+
 define( 'AGENTIC_SITEMAP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AGENTIC_SITEMAP_URL', plugin_dir_url( __FILE__ ) );
-define( 'AGENTIC_SITEMAP_VERSION', '1.2.0' );
+define( 'AGENTIC_SITEMAP_VERSION', '1.3.0' );
 
 require_once AGENTIC_SITEMAP_DIR . 'includes/settings.php';
 require_once AGENTIC_SITEMAP_DIR . 'includes/custom-content.php';

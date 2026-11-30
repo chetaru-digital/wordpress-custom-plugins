@@ -125,6 +125,118 @@ test( 'remove-comments: front-end comment queries return nothing; admin untouche
 } );
 
 // ---------------------------------------------------------------------------
+// Shared dashboard updater (shared/class-chetaru-plugin-updater.php, copied into every plugin)
+// ---------------------------------------------------------------------------
+$chetaru_plugins = array_map( 'basename', array_filter( glob( $root . '/ct-*', GLOB_ONLYDIR ), function ( $d ) {
+	return is_file( $d . '/' . basename( $d ) . '.php' );
+} ) );
+
+test( 'updater: every plugin ships an identical copy of the canonical updater', function () use ( $root, $chetaru_plugins ) {
+	$canonical = file_get_contents( $root . '/shared/class-chetaru-plugin-updater.php' );
+	foreach ( $chetaru_plugins as $slug ) {
+		$copy = $root . "/$slug/includes/class-chetaru-plugin-updater.php";
+		assert_true( is_file( $copy ) && file_get_contents( $copy ) === $canonical, "$slug: updater copy missing or stale — run py build-zips.py" );
+	}
+} );
+
+test( 'updater: every plugin declares a github.com Update URI and registers (outside any WooCommerce guard)', function () use ( $root, $chetaru_plugins ) {
+	foreach ( $chetaru_plugins as $slug ) {
+		$src = file_get_contents( $root . "/$slug/$slug.php" );
+		assert_true( (bool) preg_match( '/^[\s*]*Update URI:\s*https:\/\/github\.com\/\S+\r?$/mi', $src ), "$slug: missing Update URI header (a same-slug WordPress.org plugin could hijack updates)" );
+		$pos = strpos( $src, 'Chetaru_Plugin_Updater::register( __FILE__ );' );
+		assert_true( false !== $pos, "$slug: updater not registered" );
+		$guard = strpos( $src, "add_action( 'plugins_loaded'" );
+		assert_true( false === $guard || $pos < $guard, "$slug: register() must run unconditionally at file scope" );
+	}
+} );
+
+require $root . '/ct-sitemap-page/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( $root . '/ct-sitemap-page/ct-sitemap-page.php' );
+Chetaru_Plugin_Updater::register( $root . '/ct-remove-comments/ct-remove-comments.php' );
+
+function updater_http( $code, $body ) {
+	WP_Stub::$transients = array();
+	WP_Stub::$http_log   = array();
+	WP_Stub::$http       = array( 'response' => array( 'code' => $code ), 'body' => is_string( $body ) ? $body : json_encode( $body ) );
+}
+$updater_release = 'https://github.com/' . Chetaru_Plugin_Updater::REPO . '/releases/download/plugins-2026.12.01-1000/';
+
+test( 'updater: hooks core\'s update_plugins_github.com filter', function () {
+	assert_true( ! empty( WP_Stub::$filters['update_plugins_github.com'] ), 'filter not added' );
+	assert_true( ! empty( WP_Stub::$filters['plugins_api'] ), 'plugins_api not added' );
+} );
+
+test( 'updater: newer version in the manifest is offered with its release zip', function () use ( $updater_release ) {
+	updater_http( 200, array( 'ct-sitemap-page' => array( 'version' => '9.0.0', 'download_url' => $updater_release . 'ct-sitemap-page-9.0.0.zip', 'tested' => '7.1', 'requires_php' => '7.4' ) ) );
+	$u = apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() );
+	assert_same( '9.0.0', $u['version'] );
+	assert_same( $updater_release . 'ct-sitemap-page-9.0.0.zip', $u['package'] );
+	assert_same( 'ct-sitemap-page', $u['slug'] );
+	assert_same( '7.4', $u['requires_php'] );
+	// Second plugin is answered from the same cached manifest: one request in total.
+	apply_filters( 'update_plugins_github.com', false, array(), 'ct-remove-comments/ct-remove-comments.php', array() );
+	assert_same( 1, count( WP_Stub::$http_log ) );
+	assert_same( 'https://github.com/' . Chetaru_Plugin_Updater::REPO . '/releases/latest/download/updates.json', WP_Stub::$http_log[0] );
+} );
+
+test( 'updater: zips from anywhere but this repo\'s releases, or bad versions, are refused', function () use ( $updater_release ) {
+	$bad = array(
+		'https://evil.test/ct-sitemap-page.zip',
+		'http://github.com/' . Chetaru_Plugin_Updater::REPO . '/releases/download/t/ct-sitemap-page.zip',
+		'https://github.com/someone-else/repo/releases/download/t/ct-sitemap-page.zip',
+		$updater_release . '../../../x/ct-sitemap-page.zip',
+		$updater_release . 'ct-sitemap-page.php',
+		'https://github.com/' . Chetaru_Plugin_Updater::REPO . '/releases/download/../evil.zip',
+		'https://github.com/' . Chetaru_Plugin_Updater::REPO . '/releases/download/t%2F..%2F..%2Fx/evil.zip',
+	);
+	foreach ( $bad as $url ) {
+		updater_http( 200, array( 'ct-sitemap-page' => array( 'version' => '9.0.0', 'download_url' => $url ) ) );
+		assert_same( false, apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() ), $url );
+	}
+	updater_http( 200, array( 'ct-sitemap-page' => array( 'version' => '9.0<script>', 'download_url' => $updater_release . 'a.zip' ) ) );
+	assert_same( false, apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() ) );
+} );
+
+test( 'updater: HTTP errors / bad JSON mean "no update" and are not retried on every check', function () {
+	foreach ( array( array( 404, 'Not Found' ), array( 200, 'not json' ), array( 200, '"string"' ) ) as $case ) {
+		updater_http( $case[0], $case[1] );
+		assert_same( false, apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() ) );
+		apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() );
+		assert_same( 1, count( WP_Stub::$http_log ), 'failure must be cached' );
+	}
+	WP_Stub::$transients = array();
+	WP_Stub::$http       = new WP_Error();
+	assert_same( false, apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() ) );
+} );
+
+test( 'updater: "Check again" (core deletes update_plugins) clears the cached manifest', function () {
+	updater_http( 200, array() );
+	apply_filters( 'update_plugins_github.com', false, array(), 'ct-sitemap-page/ct-sitemap-page.php', array() );
+	assert_true( isset( WP_Stub::$transients[ Chetaru_Plugin_Updater::CACHE_KEY ] ), 'cached' );
+	do_action( 'delete_site_transient_update_plugins' );
+	assert_true( ! isset( WP_Stub::$transients[ Chetaru_Plugin_Updater::CACHE_KEY ] ), 'flushed' );
+} );
+
+test( 'updater: other plugins on github.com and other plugins_api slugs are left alone', function () use ( $updater_release ) {
+	updater_http( 200, array( 'other-plugin' => array( 'version' => '9.0.0', 'download_url' => $updater_release . 'o.zip' ) ) );
+	$theirs = array( 'version' => '2.0' );
+	assert_same( $theirs, apply_filters( 'update_plugins_github.com', $theirs, array(), 'other-plugin/other-plugin.php', array() ) );
+	assert_same( false, apply_filters( 'plugins_api', false, 'plugin_information', (object) array( 'slug' => 'other-plugin' ) ) );
+	assert_same( false, apply_filters( 'plugins_api', false, 'query_plugins', (object) array( 'slug' => 'ct-sitemap-page' ) ) );
+	assert_same( false, apply_filters( 'plugins_api', false, 'plugin_information', null ) );
+	assert_same( 0, count( WP_Stub::$http_log ), 'unrelated calls must not hit the network' );
+} );
+
+test( 'updater: "View details" popup is filled for our slug, with manifest text escaped', function () use ( $updater_release ) {
+	updater_http( 200, array( 'ct-sitemap-page' => array( 'version' => '9.0.0', 'name' => 'Sitemap <b>Page</b>', 'description' => '<script>x</script>Hi', 'download_url' => $updater_release . 'ct-sitemap-page-9.0.0.zip' ) ) );
+	$info = apply_filters( 'plugins_api', false, 'plugin_information', (object) array( 'slug' => 'ct-sitemap-page' ) );
+	assert_same( '9.0.0', $info->version );
+	assert_same( 'Sitemap Page', $info->name );
+	assert_true( false === strpos( $info->sections['description'], '<script' ), 'description escaped' );
+	assert_true( false !== strpos( $info->sections['changelog'], '/releases/tag/plugins-2026.12.01-1000' ), 'links release' );
+} );
+
+// ---------------------------------------------------------------------------
 // ct-wc-catalogue-mode
 // ---------------------------------------------------------------------------
 test( 'wc-catalogue-mode: loads nothing (and cannot fatal) when WooCommerce is inactive', function () use ( $root ) {

@@ -124,7 +124,7 @@ function check_plugin( string $dir, string $latest ): void {
 	// ---- 1. Plugin header --------------------------------------------------
 	$head = file_get_contents( $main, false, null, 0, 8192 );
 	$hdr  = [];
-	foreach ( [ 'Plugin Name', 'Version', 'Requires at least', 'Tested up to', 'Requires PHP', 'Text Domain', 'License', 'Requires Plugins', 'WC requires at least', 'WC tested up to', 'Author' ] as $k ) {
+	foreach ( [ 'Plugin Name', 'Version', 'Requires at least', 'Tested up to', 'Requires PHP', 'Text Domain', 'License', 'Requires Plugins', 'WC requires at least', 'WC tested up to', 'Author', 'Update URI' ] as $k ) {
 		if ( preg_match( '/^[\s\*#@]*' . preg_quote( $k, '/' ) . ':\s*(.+)$/mi', $head, $m ) ) {
 			$hdr[ $k ] = trim( $m[1] );
 		}
@@ -143,6 +143,13 @@ function check_plugin( string $dir, string $latest ): void {
 	}
 	if ( ! empty( $hdr['Requires PHP'] ) && version_compare( $hdr['Requires PHP'], MIN_PHP, '<' ) ) {
 		report( 'WARN', $main, 0, "Requires PHP {$hdr['Requires PHP']} is below the WordPress minimum (" . MIN_PHP . ').' );
+	}
+	// Not on WordPress.org: without Update URI, a same-slug WordPress.org plugin would be offered as an
+	// "update" and replace our code. The updater (shared/) also needs it to answer the update check.
+	if ( empty( $hdr['Update URI'] ) || ! preg_match( '#^https://github\.com/#', $hdr['Update URI'] ) ) {
+		report( 'ERROR', $main, 0, "Missing 'Update URI: https://github.com/...' header — see shared/class-chetaru-plugin-updater.php." );
+	} elseif ( false === strpos( $all_src, 'Chetaru_Plugin_Updater::register(' ) ) {
+		report( 'ERROR', $main, 0, 'Has Update URI but never calls Chetaru_Plugin_Updater::register( __FILE__ ) — no dashboard updates.' );
 	}
 	if ( isset( $hdr['Author'] ) && preg_match( '/your name/i', $hdr['Author'] ) ) {
 		report( 'WARN', $main, 0, "Placeholder Author header: '{$hdr['Author']}'." );

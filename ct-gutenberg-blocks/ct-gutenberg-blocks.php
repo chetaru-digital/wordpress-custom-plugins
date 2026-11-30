@@ -3,7 +3,8 @@
  * Plugin Name:       Gutenberg Blocks by Chetaru
  * Plugin URI:        https://www.chetaru.com/
  * Description:       Lightweight Gutenberg block library — hero, section, CTA, buttons, testimonials, FAQ accordion, tabs, pricing, counters, team, post grid, breadcrumbs, table of contents and more. Loads only the assets of the blocks used on a page.
- * Version:           1.0.1
+ * Version:           1.1.0
+ * Update URI:        https://github.com/chetaru-digital/wordpress-custom-plugins
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Tested up to:      7.1
@@ -15,7 +16,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CHETARU_GB_VERSION', '1.0.1' );
+// Dashboard updates from GitHub releases (this plugin is not on WordPress.org).
+require_once __DIR__ . '/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( __FILE__ );
+
+define( 'CHETARU_GB_VERSION', '1.1.0' );
 define( 'CHETARU_GB_FILE', __FILE__ );
 define( 'CHETARU_GB_DIR', __DIR__ );
 define( 'CHETARU_GB_URL', plugin_dir_url( __FILE__ ) );

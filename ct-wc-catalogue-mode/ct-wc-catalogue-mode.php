@@ -4,7 +4,8 @@
  * Description:          Disables all WooCommerce features not needed in catalogue-only mode.
  *                       Strips frontend assets, backend widgets, emails, REST API, sessions,
  *                       cart fragments, payment gateways, and WooCommerce admin noise.
- * Version:              1.1.0
+ * Version:              1.2.0
+ * Update URI:           https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author:               Chetaru Team
  * Author URI:           https://www.chetaru.com/
  * License:              GPL-2.0-or-later
@@ -22,6 +23,10 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+// Dashboard updates from GitHub releases (this plugin is not on WordPress.org).
+require_once __DIR__ . '/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( __FILE__ );
 
 // This plugin only touches catalogue display, never orders: safe with HPOS and the block cart/checkout.
 add_action( 'before_woocommerce_init', function () {

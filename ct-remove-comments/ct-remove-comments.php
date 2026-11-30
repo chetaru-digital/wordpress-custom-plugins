@@ -3,7 +3,8 @@
  * Plugin Name:  Remove Comments
  * Plugin URI:   https://www.chetaru.com/
  * Description:  Fully disables comments site-wide — no forms, no feeds, no admin UI.
- * Version:      1.1.0
+ * Version:      1.2.0
+ * Update URI:   https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author:       Chetaru Team
  * Author URI:   https://www.chetaru.com/
  * License:      GPL-2.0-or-later
@@ -14,6 +15,10 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+// Dashboard updates from GitHub releases (this plugin is not on WordPress.org).
+require_once __DIR__ . '/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( __FILE__ );
 
 require_once __DIR__ . '/includes/frontend.php';
 require_once __DIR__ . '/includes/admin.php';

@@ -3,7 +3,8 @@
  * Plugin Name: Sitemap Page
  * Plugin URI:  https://www.chetaru.com/
  * Description: Add an HTML sitemap on any page or post using the shortcode [ct_sitemap_page]
- * Version:     1.0.1
+ * Version:     1.1.0
+ * Update URI:  https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author:      Chetaru Team
  * Author URI:  https://www.chetaru.com/
  * Text Domain: ct-sitemap-page
@@ -19,7 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'WFSP_VERSION',     '1.0.1' );
+// Dashboard updates from GitHub releases (this plugin is not on WordPress.org).
+require_once __DIR__ . '/includes/class-chetaru-plugin-updater.php';
+Chetaru_Plugin_Updater::register( __FILE__ );
+
+define( 'WFSP_VERSION',     '1.1.0' );
 define( 'WFSP_PLUGIN_NAME', 'chetaru_sitemap_page' );
 define( 'WFSP_PLUGIN_FILE', __FILE__ );
 define( 'WFSP_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );

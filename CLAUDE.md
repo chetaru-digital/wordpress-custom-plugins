@@ -60,3 +60,12 @@ Only after verifying a hit is safe, annotate it — never loosen `qa/phpcs.xml` 
   plain-text template, as in `ct-agentic-sitemap/templates/`).
 - checks.php: `// qa-ignore: <reason>` on the flagged line or the line above. Suppressions are counted in
   the summary; review any new ones in the diff.
+
+### 5. Dashboard updates (plugins are not on WordPress.org)
+- Every main plugin file has `Update URI: https://github.com/chetaru-digital/wordpress-custom-plugins` and calls
+  `Chetaru_Plugin_Updater::register( __FILE__ )` at file scope (outside any WooCommerce guard). checks.php enforces both.
+- Edit the updater only in `shared/class-chetaru-plugin-updater.php`; `py build-zips.py` copies it into each plugin's
+  `includes/` (a runtime test fails if copies drift).
+- Release: bump versions → `py build-zips.py` → publish a GitHub release (not draft/pre-release) with **all** the zips
+  and `dist/updates.json` it lists, using the command it prints. Sites read `updates.json` from the *latest* release.
+  The repo the updater points at (`Chetaru_Plugin_Updater::REPO`) must be public.

@@ -16,6 +16,9 @@ final class WP_Stub {
 	public static $home     = 'https://example.com';
 	public static $is_admin = false;
 	public static $options  = array();
+	public static $transients = array();
+	public static $http       = null;
+	public static $http_log   = array();
 
 	public static function reset_hooks() {
 		self::$filters = array();
@@ -73,6 +76,20 @@ function plugin_dir_path( $file ) { return rtrim( dirname( $file ), '/\\' ) . '/
 function plugin_dir_url( $file ) { return WP_Stub::$home . '/wp-content/plugins/' . basename( dirname( $file ) ) . '/'; }
 function current_user_can( $cap ) { return in_array( $cap, WP_Stub::$caps, true ); }
 function get_option( $name, $default = false ) { return WP_Stub::$options[ $name ] ?? $default; }
+function plugin_basename( $file ) { return basename( dirname( $file ) ) . '/' . basename( $file ); }
+
+// ---- Transients + HTTP (set WP_Stub::$http to the response the next wp_remote_get returns) ----
+function get_site_transient( $key ) { return WP_Stub::$transients[ $key ] ?? false; }
+function set_site_transient( $key, $value, $ttl = 0 ) { WP_Stub::$transients[ $key ] = $value; return true; }
+function delete_site_transient( $key ) { unset( WP_Stub::$transients[ $key ] ); return true; }
+class WP_Error {}
+function is_wp_error( $v ) { return $v instanceof WP_Error; }
+function wp_remote_get( $url, $args = array() ) {
+	WP_Stub::$http_log[] = $url;
+	return WP_Stub::$http;
+}
+function wp_remote_retrieve_response_code( $r ) { return is_array( $r ) ? ( $r['response']['code'] ?? '' ) : ''; }
+function wp_remote_retrieve_body( $r ) { return is_array( $r ) ? ( $r['body'] ?? '' ) : ''; }
 
 // ---- Formatting / sanitizing ----------------------------------------------
 function __( $s ) { return $s; }
