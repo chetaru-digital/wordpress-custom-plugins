@@ -262,6 +262,32 @@ test( 'updater: "View details" works for an installed-but-inactive Chetaru plugi
 } );
 
 // ---------------------------------------------------------------------------
+// Uninstall: every option a plugin stores is removed by its uninstall.php
+// ---------------------------------------------------------------------------
+test( 'uninstall: each plugin that stores options deletes all of them and nothing else',function () use ( $root, $chetaru_plugins ) {
+	defined( 'WP_UNINSTALL_PLUGIN' ) || define( 'WP_UNINSTALL_PLUGIN', 'test' );
+	foreach ( $chetaru_plugins as $slug ) {
+		$src = '';
+		foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( "$root/$slug", FilesystemIterator::SKIP_DOTS ) ) as $f ) {
+			if ( '.php' === substr( $f, -4 ) && 'uninstall.php' !== basename( $f ) ) {
+				$src .= file_get_contents( $f );
+			}
+		}
+		preg_match_all( "/register_setting\(\s*'[^']+',\s*'([a-z0-9_]+)'|(?:update|add)_option\(\s*'([a-z0-9_]+)'/", $src, $m );
+		$names = array_values( array_unique( array_filter( array_merge( $m[1], $m[2] ) ) ) );
+		if ( ! $names || preg_match( '/register_uninstall_hook\s*\(/', $src ) ) {
+			continue; // No options, or cleanup via register_uninstall_hook (ct-sitemap-page: dynamic per-post-type names).
+		}
+		assert_true( is_file( "$root/$slug/uninstall.php" ), "$slug stores options but has no uninstall.php" );
+		WP_Stub::$options = array_fill_keys( $names, 'x' ) + array( 'unrelated_option' => 'keep' );
+		WP_Stub::$transients['chetaru_plugin_updates'] = array();
+		include "$root/$slug/uninstall.php";
+		assert_same( array( 'unrelated_option' => 'keep' ), WP_Stub::$options, "$slug uninstall left options behind" );
+	}
+	WP_Stub::$options = array();
+} );
+
+// ---------------------------------------------------------------------------
 // ct-wc-catalogue-mode
 // ---------------------------------------------------------------------------
 test( 'wc-catalogue-mode: loads nothing (and cannot fatal) when WooCommerce is inactive', function () use ( $root ) {
