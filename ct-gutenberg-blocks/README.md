@@ -1,6 +1,6 @@
 # Gutenberg Blocks by Chetaru
 
-**Version:** 1.0.1  
+**Version:** 1.1.1  
 **Author:** Chetaru Team  
 **License:** GPL-2.0+  
 **Text Domain:** ct-gutenberg-blocks  
@@ -116,7 +116,8 @@ ct-gutenberg-blocks/
 │   ├── helpers.php           CSS sanitising, wrapper attributes, background, images, FAQ collector
 │   ├── icons.php             SVG icon set (shared by PHP and the editor)
 │   ├── toc.php               Heading anchors + TOC list builder (the_content filter)
-│   └── breadcrumbs.php       Breadcrumb trail builder
+│   ├── breadcrumbs.php       Breadcrumb trail builder
+│   └── class-chetaru-plugin-updater.php  Dashboard updates from GitHub (generated copy of shared/, don't edit)
 ├── assets/
 │   ├── css/common.css        Design tokens (loaded only with a block)
 │   ├── css/editor-*.css      Editor-only styles
@@ -136,3 +137,7 @@ ct-gutenberg-blocks/
 2. Add the slug to `chetaru_gb_block_catalogue()` in `includes/settings.php`, or to `chetaru_gb_child_blocks()` if it's a child block.
 
 The plugin registers `style.css` and `view.js` automatically and loads them on demand.
+
+## Updates and uninstall
+
+Since 1.1.0 the plugin updates from **Dashboard → Updates** (GitHub releases); see [Dashboard updates](https://github.com/chetaru-digital/wordpress-custom-plugins#dashboard-updates) in the repository README. Deactivating keeps the settings; deleting the plugin removes the `chetaru_gb_settings` option. Block content saved in posts is never touched.

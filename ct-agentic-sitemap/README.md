@@ -1,9 +1,10 @@
 # Agentic Sitemap Plugin
 
-**Version:** 1.1.0  
+**Version:** 1.3.2  
 **Author:** Chetaru Team  
 **License:** GPL-2.0+  
-**Text Domain:** ct-agentic-sitemap
+**Text Domain:** ct-agentic-sitemap  
+**Requires:** WordPress 5.9+, PHP 7.4+
 
 ## Overview
 
@@ -16,11 +17,13 @@ If Yoast SEO is active, the plugin adds its discovery sitemap to Yoast's `sitema
 ```
 ct-agentic-sitemap/
 ├── ct-agentic-sitemap.php            Main entry point (constants, includes, activation/deactivation hooks)
+├── uninstall.php                     Deletes the plugin's options when the plugin is deleted
 ├── includes/
 │   ├── settings.php                  WP Settings API admin page (forms, fields, sanitization)
 │   ├── custom-content.php            Auto/Custom mode per file, draft generation, rewrite + static-file checks
 │   ├── rewrites.php                  Rewrite rules, query var, URL helper, file serving
-│   └── integrations.php              Third-party integrations (Yoast sitemap index)
+│   ├── integrations.php              Third-party integrations (Yoast sitemap index)
+│   └── class-chetaru-plugin-updater.php  Dashboard updates from GitHub (generated copy of shared/, don't edit)
 ├── templates/
 │   ├── agents-md.php                 Markdown guide for AI agents (REST endpoints, examples, guidelines)
 │   ├── llms-txt.php                  Brief site overview (description, products, industries, links)
@@ -67,7 +70,7 @@ All endpoints:
 ```php
 AGENTIC_SITEMAP_DIR       // Absolute filesystem path to plugin directory
 AGENTIC_SITEMAP_URL       // Web-accessible URL to plugin directory
-AGENTIC_SITEMAP_VERSION   // Plugin version string ('1.2.0')
+AGENTIC_SITEMAP_VERSION   // Plugin version string ('1.3.2')
 ```
 
 **Public Functions** (defined in `includes/rewrites.php`):
@@ -316,9 +319,11 @@ Add the hook to `includes/integrations.php`, following the Yoast example there.
 
 - **First activation:** Rewrite rules are flushed automatically on activation
 - **Replacing the old plugin:** Follow [Upgrading from `chetaru-agentic-sitemap`](#upgrading-from-chetaru-agentic-sitemap); never run both copies at once
-- **Staging/production:** URLs come from the request host, not the database `siteurl`
+- **Staging/production:** URLs come from the WordPress Address (`home_url()`); add extra hosts such as a staging domain with the `agentic_sitemap_allowed_hosts` filter
 - **Cache headers:** Discovery files are cached for 1 hour; changes may take up to an hour to appear through caches
 - **REST API:** The plugin describes WordPress REST endpoints but does not change authentication or permissions
+- **Updates:** Since 1.3.0 the plugin updates from **Dashboard → Updates** (GitHub releases). See [Dashboard updates](https://github.com/chetaru-digital/wordpress-custom-plugins#dashboard-updates) in the repository README
+- **Uninstall:** Deactivating keeps all settings. Deleting the plugin (Plugins → Delete) removes `agentic_sitemap_options` and `agentic_sitemap_custom_files`
 
 ---
 
