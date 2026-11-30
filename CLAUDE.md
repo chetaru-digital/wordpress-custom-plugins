@@ -66,6 +66,8 @@ Only after verifying a hit is safe, annotate it — never loosen `qa/phpcs.xml` 
   `Chetaru_Plugin_Updater::register( __FILE__ )` at file scope (outside any WooCommerce guard). checks.php enforces both.
 - Edit the updater only in `shared/class-chetaru-plugin-updater.php`; `py build-zips.py` copies it into each plugin's
   `includes/` (a runtime test fails if copies drift).
-- Release: bump versions → `py build-zips.py` → publish a GitHub release (not draft/pre-release) with **all** the zips
-  and `dist/updates.json` it lists, using the command it prints. Sites read `updates.json` from the *latest* release.
+- Release: bump versions → `py build-zips.py` (zips only plugins whose version differs from the latest release;
+  `--all` rebuilds everything) → publish a GitHub release (not draft/pre-release) with exactly the zips and
+  `dist/updates.json` it lists, using the command it prints. Sites read `updates.json` from the *latest* release;
+  unchanged plugins download from older releases, so never delete old releases.
   The repo the updater points at (`Chetaru_Plugin_Updater::REPO`) must be public.

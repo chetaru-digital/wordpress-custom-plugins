@@ -60,19 +60,22 @@ to the latest GitHub release, and WordPress shows **Update now**, supports auto-
    ```
    py build-zips.py
    ```
-   This copies the shared updater into every plugin, writes `dist/<plugin>-<version>.zip` for each plugin plus
-   `dist/updates.json`, and prints the release command with a tag such as `plugins-2026.11.30-1310`.
+   This copies the shared updater into every plugin and compares each plugin's version with the `updates.json`
+   of the latest GitHub release. Only plugins whose version changed get a new `dist/<plugin>-<version>.zip`;
+   unchanged plugins keep their published entry. It writes `dist/updates.json` for all plugins, removes older
+   zips from `dist/` (one zip per plugin is kept), and prints the release command with a tag such as
+   `plugins-2026.11.30-1310`. Use `py build-zips.py --all` to rebuild every plugin.
 4. Commit and push to `main`.
-5. Publish a GitHub release with that tag and **all** the files it lists (every plugin zip + `updates.json`):
+5. Publish a GitHub release with that tag and exactly the files it lists (the rebuilt zips + `updates.json`):
    - CLI: run the printed `gh release create …` command, or
    - Web: **Releases → Draft a new release**, enter the printed tag, attach exactly those files, **Publish release**.
 
    It must be published (not a draft or pre-release) and marked **Latest**.
-6. Optional: delete the previous release and its tag. Sites only read the latest release.
+6. **Don't delete old releases**: unchanged plugins keep downloading their zip from the release they were
+   published in.
 
-Rules: always attach every plugin's zip, even if only one changed (`updates.json` points all plugins at the newest
-release), use the tag the script printed (or build with `py build-zips.py --tag <tag>`), and never hand-edit
-`updates.json`.
+Rules: use the tag the script printed (or build with `py build-zips.py --tag <tag>`), attach every file it lists,
+and never hand-edit `updates.json`.
 
 ## Repository layout
 

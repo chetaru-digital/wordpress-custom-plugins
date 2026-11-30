@@ -1,21 +1,26 @@
 """
-Build upload-ready zips for every plugin in this repo, plus the update manifest.
+Build upload-ready zips for the plugins that changed, plus the update manifest.
 
-    py build-zips.py                 -> dist/<plugin>-<version>.zip for each plugin + dist/updates.json
-    py build-zips.py --tag v2026.12  -> same, with download URLs pointing at release tag "v2026.12"
+    py build-zips.py                 -> zips only the plugins whose version differs from the latest
+                                        GitHub release, + dist/updates.json for all plugins
+    py build-zips.py --all           -> zip every plugin (e.g. first release, or the manifest is unreachable)
+    py build-zips.py --tag v2026.12  -> download URLs of the new zips point at release tag "v2026.12"
 
 Each zip contains the plugin folder at its root (what WordPress "Upload Plugin" expects)
 and uses forward-slash paths, so it installs correctly on Linux hosts.
 
 Dashboard updates: before zipping, shared/class-chetaru-plugin-updater.php is copied into every
-plugin's includes/ folder. Sites read dist/updates.json from the *latest* GitHub release, so every
-release must carry updates.json and all the zips it lists (the script prints the exact command).
+plugin's includes/ folder. Sites read updates.json from the *latest* GitHub release only. Plugins whose
+version is unchanged keep their entry (and download URL) from the previously published manifest, so a
+release only needs updates.json + the zips that were rebuilt (the script prints the exact command).
+Older zips of the same plugin are removed from dist/ so it holds one zip per plugin.
 """
 import argparse
 import datetime
 import json
 import re
 import sys
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -68,6 +73,27 @@ def build(plugin_dir: Path) -> Path:
     return target
 
 
+def published_manifest(repo: str) -> dict:
+    """updates.json of the latest published release, or {} when there is none / it can't be fetched."""
+    url = f"https://github.com/{repo}/releases/latest/download/updates.json"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "build-zips"}), timeout=20) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:  # noqa: BLE001 - any failure means "build everything"
+        print(f"  could not read the published manifest ({exc}); building every plugin")
+        return {}
+
+
+def prune_old_zips(slug: str, keep: Path) -> None:
+    """Delete older dist/<slug>-<version>.zip files so dist/ holds one zip per plugin."""
+    pattern = re.compile(re.escape(slug) + r"-\d[\w.]*\.zip")
+    for old in DIST.glob(f"{slug}-*.zip"):
+        if old != keep and pattern.fullmatch(old.name):
+            old.unlink()
+            print(f"  removed old {old.relative_to(ROOT).as_posix()}")
+
+
 def manifest_entry(plugin_dir: Path, zip_path: Path, repo: str, tag: str) -> dict:
     text = (plugin_dir / f"{plugin_dir.name}.php").read_text(encoding="utf-8", errors="ignore")
     return {
@@ -85,6 +111,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tag", default="plugins-" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y.%m.%d-%H%M"),
                         help="GitHub release tag the zips will be uploaded to (default: plugins-<UTC date-time>)")
+    parser.add_argument("--all", action="store_true", help="rebuild every plugin, not only the changed ones")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.tag):
         sys.exit("--tag must start with a letter/digit and contain only letters, digits, '.', '_' and '-'")
@@ -96,14 +123,26 @@ def main() -> int:
         return 1
 
     repo = updater_repo()
-    print(f"Building {len(plugins)} plugin zips into dist/")
+    published = {} if args.all else published_manifest(repo)
     manifest = {}
     assets = []
     for plugin in plugins:
         sync_updater(plugin)
+        version = plugin_version(plugin / f"{plugin.name}.php")
+        entry = published.get(plugin.name)
+        if isinstance(entry, dict) and entry.get("version") == version and entry.get("download_url"):
+            manifest[plugin.name] = entry
+            print(f"  {plugin.name:45} {version:>8}  unchanged, already released")
+            prune_old_zips(plugin.name, DIST / f"{plugin.name}-{version}.zip")
+            continue
         zip_path = build(plugin)
+        prune_old_zips(plugin.name, zip_path)
         manifest[plugin.name] = manifest_entry(plugin, zip_path, repo, args.tag)
         assets.append(zip_path)
+
+    if not assets:
+        print("\nNothing changed since the latest release (bump a plugin's Version to release it).")
+        return 0
 
     manifest_path = DIST / "updates.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -114,6 +153,7 @@ def main() -> int:
         "\nPublish (sites see it within ~12h, or at once via Dashboard > Updates > Check again):\n"
         f"  gh release create {args.tag} {files} --repo {repo} --title \"{args.tag}\" --latest\n"
         f"or on https://github.com/{repo}/releases/new create tag {args.tag} and attach exactly those files.\n"
+        "Unchanged plugins keep downloading from the release they were published in, so don't delete old releases.\n"
         "The release must be published (not draft / pre-release) and the repo must be public."
     )
     return 0
