@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/pricing-card",
+	"title": "Pricing Card",
+	"category": "chetaru",
+	"icon": "money-alt",
+	"description": "Pricing plan with price, feature list (included / excluded) and a button. Place several inside a Section with columns.",
+	"keywords": [ "price", "plan", "pricing table", "package", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"description": { "type": "string", "default": "" },
+		"currency": { "type": "string", "default": "$" },
+		"price": { "type": "string", "default": "29" },
+		"period": { "type": "string", "default": "/month" },
+		"features": { "type": "string", "default": "Unlimited projects\nPriority support\n-Custom domain" },
+		"buttonText": { "type": "string", "default": "Choose plan" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"featured": { "type": "boolean", "default": false },
+		"badge": { "type": "string", "default": "Most popular" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-pricing-card", "ct-gb-buttons", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

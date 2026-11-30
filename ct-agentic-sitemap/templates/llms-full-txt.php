@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Plain-text output (text/plain or text/markdown + nosniff, see includes/rewrites.php): HTML escaping does not apply.
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+
 // Helper to get post/page URL with current domain
 function agentic_sitemap_get_post_url( $post_id ) {
 	$permalink = get_permalink( $post_id );

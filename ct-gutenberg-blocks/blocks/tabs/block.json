@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/tabs",
+	"title": "Tabs",
+	"category": "chetaru",
+	"icon": "index-card",
+	"description": "Accessible tabbed content (ARIA tabs pattern, keyboard navigation, deep-linkable).",
+	"keywords": [ "tabs", "tabbed", "switcher", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"navAlign": { "type": "string", "default": "left" },
+		"tabStyle": { "type": "string", "default": "underline" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-tabs", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

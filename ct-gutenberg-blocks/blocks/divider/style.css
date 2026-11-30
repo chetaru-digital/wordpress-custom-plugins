@@ -1,0 +1,26 @@
+.ct-divider {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--ct-h, 40px);
+	margin-block: 0;
+}
+.ct-divider.is-align-left { justify-content: flex-start; }
+.ct-divider.is-align-right { justify-content: flex-end; }
+.ct-divider__line {
+	display: none;
+	width: var(--ct-line-w, 100%);
+	border-top: var(--ct-line-t, 1px) var(--ct-line-s, solid) var(--ct-line-c, var(--ct-gb-border));
+}
+.ct-divider.has-line .ct-divider__line {
+	display: block;
+}
+.ct-divider.has-line[style*="double"] .ct-divider__line {
+	border-top-width: max(3px, var(--ct-line-t, 3px));
+}
+@media (max-width: 1024px) {
+	.ct-divider { height: var(--ct-h-t, var(--ct-h, 40px)); }
+}
+@media (max-width: 640px) {
+	.ct-divider { height: var(--ct-h-m, var(--ct-h-t, var(--ct-h, 40px))); }
+}

@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/breadcrumbs",
+	"title": "Breadcrumbs",
+	"category": "chetaru",
+	"icon": "arrow-right-alt2",
+	"description": "Automatic breadcrumb trail (pages, posts, categories, custom post types, archives) with BreadcrumbList schema.",
+	"keywords": [ "breadcrumb", "navigation", "trail", "path", "schema", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"homeLabel": { "type": "string", "default": "Home" },
+		"separator": { "type": "string", "default": "›" },
+		"showCurrent": { "type": "boolean", "default": true },
+		"schema": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true, "link": true },
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-breadcrumbs", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

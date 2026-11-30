@@ -2,10 +2,10 @@
 defined( 'ABSPATH' ) || exit;
 
 function chetaru_rc_block_comment_post() {
-	$script = isset( $_SERVER['SCRIPT_FILENAME'] ) ? $_SERVER['SCRIPT_FILENAME'] : '';
+	$script = isset( $_SERVER['SCRIPT_FILENAME'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_FILENAME'] ) ) : '';
 	if ( str_ends_with( $script, 'wp-comments-post.php' ) ) {
 		wp_die(
-			__( 'Comments are disabled.', 'ct-remove-comments' ),
+			esc_html__( 'Comments are disabled.', 'ct-remove-comments' ),
 			'',
 			[ 'response' => 403 ]
 		);

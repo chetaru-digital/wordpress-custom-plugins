@@ -1,4 +1,5 @@
 webfirm-sitemap-page/
 wp-sitemap-page/
 *.zip
-.claude/
+dist/
+.claude/

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/accordion-item",
+	"title": "Accordion Item",
+	"category": "chetaru",
+	"icon": "arrow-down-alt2",
+	"description": "A single question / answer inside an Accordion.",
+	"parent": [ "chetaru/accordion" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"open": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

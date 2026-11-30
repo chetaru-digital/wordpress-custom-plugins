@@ -15,6 +15,9 @@ if ( get_option( 'ct_catalogue_use_enquire', '1' ) !== '1' ) {
 // Shop/archive loop button
 add_action( 'woocommerce_after_shop_loop_item', function () {
     global $product;
+    if ( ! $product instanceof WC_Product ) {
+        return;
+    }
     printf(
         '<button type="button" class="button ct-enquire-btn" data-product="%s">Enquire Now</button>',
         esc_attr( $product->get_name() )
@@ -24,6 +27,9 @@ add_action( 'woocommerce_after_shop_loop_item', function () {
 // Single product page button (after variant dropdowns)
 add_action( 'woocommerce_single_product_summary', function () {
     global $product;
+    if ( ! $product instanceof WC_Product ) {
+        return;
+    }
     printf(
         '<div class="ct-enquire-wrap"><button type="button" class="button alt ct-enquire-btn" data-product="%s">Enquire Now</button></div>',
         esc_attr( $product->get_name() )
@@ -33,12 +39,12 @@ add_action( 'woocommerce_single_product_summary', function () {
 // Modal HTML + CSS + JS
 add_action( 'wp_footer', function () {
 
-    if ( ! is_woocommerce() && ! is_shop() ) return;
+    if ( ! function_exists( 'is_woocommerce' ) || ( ! is_woocommerce() && ! is_shop() ) ) return;
 
     $shortcode   = get_option( 'ct_catalogue_enquire_shortcode', '' );
     $use_variants = get_option( 'ct_catalogue_use_variants', '1' ) === '1';
     global $product;
-    $is_variable = $use_variants && $product && 'variable' === $product->get_type();
+    $is_variable = $use_variants && $product instanceof WC_Product && 'variable' === $product->get_type();
     ?>
 
     <!-- CT Enquire Now Modal -->

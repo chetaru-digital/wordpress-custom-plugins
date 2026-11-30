@@ -1,0 +1,35 @@
+{
+    "name": "chetaru/plugins-qa",
+    "description": "Security and compatibility checks for the Chetaru WordPress plugins in this repo.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "*",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "process-timeout": 0
+    },
+    "scripts": {
+        "phpcs": "@php vendor/bin/phpcs --standard=phpcs.xml --report=emacs -q",
+        "checks": "@php checks.php",
+        "qa": [
+            "@checks",
+            "@test",
+            "@phpcs"
+        ],
+        "test": "@php tests/runtime-tests.php"
+    },
+    "scripts-descriptions": {
+        "phpcs": "WordPress security sniffs + PHP 7.4-8.4 / WP deprecation compatibility",
+        "checks": "Custom security + WordPress compatibility checks (includes php -l)",
+        "qa": "Run everything",
+        "test": "Runtime regression tests (real plugin code on a WordPress stub)"
+    }
+}

@@ -1,0 +1,80 @@
+.ct-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: flex-start;
+}
+.ct-buttons.is-justify-center { justify-content: center; }
+.ct-buttons.is-justify-right { justify-content: flex-end; }
+.ct-buttons.is-justify-space-between { justify-content: space-between; }
+
+.ct-button {
+	--ct-btn-bg: var(--ct-gb-primary);
+	--ct-btn-color: var(--ct-gb-primary-contrast);
+	--ct-btn-border: var(--ct-btn-bg);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5em;
+	padding: .8em 1.5em;
+	border: 2px solid var(--ct-btn-border);
+	border-radius: calc(var(--ct-gb-radius) * .6);
+	background-color: var(--ct-btn-bg);
+	color: var(--ct-btn-color);
+	font-family: var(--ct-gb-font-body, inherit);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: filter .15s ease, transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.ct-button:hover {
+	filter: brightness(1.08);
+	transform: translateY(-1px);
+	color: var(--ct-btn-color);
+	text-decoration: none;
+}
+.ct-button:focus-visible {
+	outline: 2px solid var(--ct-gb-primary);
+	outline-offset: 3px;
+}
+.ct-button--secondary {
+	--ct-btn-bg: var(--ct-gb-dark);
+	--ct-btn-color: #fff;
+}
+.ct-button--light {
+	--ct-btn-bg: #fff;
+	--ct-btn-color: var(--ct-gb-dark);
+}
+.ct-button--outline {
+	--ct-btn-bg: transparent;
+	--ct-btn-color: currentColor;
+	--ct-btn-border: currentColor;
+}
+.ct-button--outline:hover {
+	color: inherit;
+}
+.ct-button--link {
+	--ct-btn-bg: transparent;
+	--ct-btn-color: var(--ct-gb-primary);
+	--ct-btn-border: transparent;
+	padding-inline: 0;
+}
+.ct-button--sm { font-size: .875rem; padding: .55em 1.1em; }
+.ct-button--lg { font-size: 1.125rem; padding: .95em 1.9em; }
+
+/* Colours chosen in the block sidebar (inline style / preset classes) win over the variant. */
+.ct-button.has-background { border-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ct-button { transition: none; }
+	.ct-button:hover { transform: none; }
+}
+@media (max-width: 640px) {
+	.ct-buttons.is-stack-mobile {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

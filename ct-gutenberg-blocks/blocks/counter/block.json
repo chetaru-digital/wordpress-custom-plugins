@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/counter",
+	"title": "Counter",
+	"category": "chetaru",
+	"icon": "chart-bar",
+	"description": "Animated number / statistic that counts up when scrolled into view.",
+	"keywords": [ "number", "stat", "statistic", "count up", "milestone", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"start": { "type": "number", "default": 0 },
+		"end": { "type": "number", "default": 250 },
+		"decimals": { "type": "number", "default": 0 },
+		"separator": { "type": "boolean", "default": true },
+		"prefix": { "type": "string", "default": "" },
+		"suffix": { "type": "string", "default": "+" },
+		"label": { "type": "string", "default": "" },
+		"duration": { "type": "number", "default": 2000 },
+		"icon": { "type": "string", "default": "" },
+		"textAlign": { "type": "string", "default": "center" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-counter",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,99 @@
+.ct-tabs__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 20px;
+}
+.ct-tabs.is-nav-center .ct-tabs__nav { justify-content: center; }
+.ct-tabs.is-nav-stretch .ct-tabs__tab { flex: 1; }
+
+.ct-tabs__tab {
+	appearance: none;
+	margin: 0;
+	padding: 10px 18px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	cursor: pointer;
+	opacity: .7;
+	transition: opacity .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.ct-tabs__tab:hover,
+.ct-tabs__tab.is-active {
+	opacity: 1;
+}
+.ct-tabs__tab:focus-visible {
+	outline: 2px solid var(--ct-gb-primary);
+	outline-offset: 2px;
+}
+
+/* Underline */
+.ct-tabs--underline .ct-tabs__nav {
+	gap: 0;
+	border-bottom: 1px solid var(--ct-gb-border);
+}
+.ct-tabs--underline .ct-tabs__tab {
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+}
+.ct-tabs--underline .ct-tabs__tab.is-active {
+	border-bottom-color: var(--ct-gb-primary);
+	color: var(--ct-gb-primary);
+}
+
+/* Pills */
+.ct-tabs--pills .ct-tabs__tab {
+	border-radius: 999px;
+}
+.ct-tabs--pills .ct-tabs__tab.is-active {
+	background-color: var(--ct-gb-primary);
+	color: var(--ct-gb-primary-contrast);
+}
+
+/* Boxed */
+.ct-tabs--boxed .ct-tabs__nav {
+	gap: 0;
+	margin-bottom: 0;
+}
+.ct-tabs--boxed .ct-tabs__tab {
+	border: 1px solid transparent;
+	border-bottom: 0;
+	border-radius: calc(var(--ct-gb-radius) * .6) calc(var(--ct-gb-radius) * .6) 0 0;
+}
+.ct-tabs--boxed .ct-tabs__tab.is-active {
+	border-color: var(--ct-gb-border);
+	background-color: var(--ct-gb-surface);
+	margin-bottom: -1px;
+	position: relative;
+}
+.ct-tabs--boxed .ct-tabs__panels {
+	padding: 24px;
+	border: 1px solid var(--ct-gb-border);
+	border-radius: 0 var(--ct-gb-radius) var(--ct-gb-radius) var(--ct-gb-radius);
+	background-color: var(--ct-gb-surface);
+}
+
+.ct-tab[hidden] {
+	display: none;
+}
+.ct-tab > :first-child { margin-top: 0; }
+.ct-tab > :last-child { margin-bottom: 0; }
+.ct-tab:focus-visible {
+	outline: 2px solid var(--ct-gb-primary);
+	outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+	.ct-tabs__nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+	.ct-tabs__tab {
+		white-space: nowrap;
+	}
+}

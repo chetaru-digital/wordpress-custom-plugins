@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/accordion",
+	"title": "Accordion / FAQ",
+	"category": "chetaru",
+	"icon": "list-view",
+	"description": "Collapsible questions and answers built on native <details>, with optional FAQPage schema for Google rich results.",
+	"keywords": [ "faq", "accordion", "toggle", "collapse", "questions", "schema", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"faqSchema": { "type": "boolean", "default": false },
+		"allowMultiple": { "type": "boolean", "default": true },
+		"iconStyle": { "type": "string", "default": "chevron" },
+		"itemStyle": { "type": "string", "default": "boxed" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-accordion", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

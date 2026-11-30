@@ -8,8 +8,12 @@ add_filter( 'woocommerce_cart_fragments_params', '__return_false', 99 );
 // Session – don't create sessions for catalogue visitors
 add_filter( 'woocommerce_persistent_cart_enabled', '__return_false' );
 add_filter( 'woocommerce_session_handler', fn( $h ) => 'WC_Session_Handler' );
-add_filter( 'wc_session_use_secure_cookie', '__return_false' );
 add_action( 'woocommerce_set_cart_cookies', '__return_false', 1 );
+
+// Purchasing – hiding the buttons is not enough: ?add-to-cart=ID, the Store API
+// (/wc/store/v1/cart/add-item) and block templates all honour is_purchasable().
+add_filter( 'woocommerce_is_purchasable',           '__return_false', 99 );
+add_filter( 'woocommerce_variation_is_purchasable', '__return_false', 99 );
 
 // Emails – disable all transactional emails
 add_filter( 'woocommerce_email_classes', fn() => [] );

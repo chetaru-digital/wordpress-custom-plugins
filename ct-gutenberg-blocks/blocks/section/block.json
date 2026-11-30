@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/section",
+	"title": "Section",
+	"category": "chetaru",
+	"icon": "layout",
+	"description": "Full-width container with background image, overlay, content width and an optional column grid.",
+	"keywords": [ "container", "row", "wrapper", "group", "grid", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"tagName": { "type": "string", "default": "section" },
+		"contentWidth": { "type": "string", "default": "" },
+		"minHeight": { "type": "string", "default": "" },
+		"verticalAlign": { "type": "string", "default": "top" },
+		"columns": { "type": "number", "default": 1 },
+		"gap": { "type": "string", "default": "" },
+		"bgImageId": { "type": "number", "default": 0 },
+		"bgImageUrl": { "type": "string", "default": "" },
+		"bgPosition": { "type": "string", "default": "center center" },
+		"bgFixed": { "type": "boolean", "default": false },
+		"overlayColor": { "type": "string", "default": "" },
+		"overlayOpacity": { "type": "number", "default": 50 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "gradients": true, "link": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-section",
+	"render": "file:./render.php"
+}

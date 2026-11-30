@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/divider",
+	"title": "Spacer / Divider",
+	"category": "chetaru",
+	"icon": "minus",
+	"description": "Responsive vertical space with an optional divider line — separate heights for desktop, tablet and mobile.",
+	"keywords": [ "spacer", "separator", "hr", "line", "gap", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"height": { "type": "number", "default": 40 },
+		"heightTablet": { "type": "number" },
+		"heightMobile": { "type": "number" },
+		"lineStyle": { "type": "string", "default": "none" },
+		"lineWidth": { "type": "number", "default": 100 },
+		"lineThickness": { "type": "number", "default": 1 },
+		"lineColor": { "type": "string", "default": "" },
+		"lineAlign": { "type": "string", "default": "center" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-divider",
+	"render": "file:./render.php"
+}

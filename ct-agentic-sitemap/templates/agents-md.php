@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Plain-text output (text/plain or text/markdown + nosniff, see includes/rewrites.php): HTML escaping does not apply.
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+
 $site_name      = get_bloginfo( 'name' );
 $site_url       = agentic_sitemap_get_site_url();
 $options        = get_option( 'agentic_sitemap_options', [] );

@@ -10,12 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_shortcode( 'ct_sitemap_page', 'wfsp_shortcode_handler' );
 
-function wfsp_shortcode_handler( array $atts, ?string $content = null ): string {
-    $inner = wfsp_generate_sitemap( $atts );
+// WordPress passes '' (not an array) when the shortcode has no attributes, so the params stay untyped.
+function wfsp_shortcode_handler( $atts, $content = null ): string {
+    $inner = wfsp_generate_sitemap( is_array( $atts ) ? $atts : [] );
     return '<div class="wfsp-container">' . $inner . '</div>';
 }
 
-function wfsp_generate_sitemap( array $atts ): string {
+function wfsp_generate_sitemap( $atts ): string {
+    $atts = is_array( $atts ) ? $atts : [];
     global $wpdb;
 
     $atts = shortcode_atts(
@@ -35,6 +37,11 @@ function wfsp_generate_sitemap( array $atts ): string {
     $show_title    = ( $atts['display_title'] !== 'false' );
     $show_cat_word = ( $atts['display_category_title_wording'] !== 'false' );
     $only_private  = ( $atts['only_private'] === 'true' );
+
+    // Private page titles/URLs are only listed for users allowed to read them.
+    if ( $only_private && ! current_user_can( 'read_private_pages' ) ) {
+        return '';
+    }
     $sort          = sanitize_key( $atts['sort'] );
     $order         = sanitize_key( $atts['order'] );
 

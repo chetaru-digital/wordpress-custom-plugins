@@ -1,0 +1,36 @@
+.ct-counter {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+.ct-counter.has-text-align-center {
+	align-items: center;
+	text-align: center;
+}
+.ct-counter.has-text-align-right {
+	align-items: flex-end;
+	text-align: right;
+}
+.ct-counter__icon {
+	color: var(--ct-gb-primary);
+	margin-bottom: 6px;
+}
+.ct-counter__number {
+	display: flex;
+	align-items: baseline;
+	font-family: var(--ct-gb-font-heading, inherit);
+	font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5em);
+	font-weight: 800;
+	line-height: 1.05;
+	color: var(--ct-gb-primary);
+	font-variant-numeric: tabular-nums;
+}
+.ct-counter.has-text-color .ct-counter__number {
+	color: inherit;
+}
+.ct-counter__label {
+	margin: 0;
+	color: var(--ct-gb-muted);
+	font-size: 1rem;
+}

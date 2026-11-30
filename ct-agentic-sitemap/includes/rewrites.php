@@ -8,13 +8,26 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Build a full URL using the current request domain.
- * Handles staging environments where the DB URL differs from the actual request domain.
+ * Build a full URL on the site's configured home URL.
+ *
+ * The request's Host header is attacker-controlled (host-header injection / cache poisoning),
+ * so it is only used when it is explicitly allowed. Staging domains that differ from the
+ * database URL can be allowed with the `agentic_sitemap_allowed_hosts` filter.
  */
 function agentic_sitemap_get_site_url( $path = '' ) {
-	$scheme = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ) ? 'https' : 'http';
-	$host   = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : $_SERVER['SERVER_NAME'];
-	return $scheme . '://' . $host . $path;
+	$path = (string) $path;
+	$url  = untrailingslashit( home_url() ) . $path;
+
+	$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	// qa-ignore: Host header is only used below if it is on the allow-list.
+	$req_host  = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) : '';
+	$allowed   = array_map( 'strtolower', (array) apply_filters( 'agentic_sitemap_allowed_hosts', array( $home_host ) ) );
+
+	if ( '' !== $req_host && $req_host !== $home_host && in_array( $req_host, $allowed, true ) ) {
+		$url = ( is_ssl() ? 'https' : 'http' ) . '://' . $req_host . $path;
+	}
+
+	return $url;
 }
 
 /**

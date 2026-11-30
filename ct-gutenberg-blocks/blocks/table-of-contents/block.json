@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/table-of-contents",
+	"title": "Table of Contents",
+	"category": "chetaru",
+	"icon": "editor-ol",
+	"description": "Automatic, nested table of contents from the page headings — ideal for Privacy Policy, Terms, Shipping & Returns and long guides.",
+	"keywords": [ "toc", "contents", "index", "privacy", "terms", "policy", "legal", "anchor", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "Table of Contents" },
+		"mode": { "type": "string", "default": "auto" },
+		"levels": { "type": "array", "default": [ 2, 3 ], "items": { "type": "number" } },
+		"excluded": { "type": "array", "default": [], "items": { "type": "string" } },
+		"included": { "type": "array", "default": [], "items": { "type": "string" } },
+		"numbered": { "type": "boolean", "default": true },
+		"collapsible": { "type": "boolean", "default": false },
+		"startCollapsed": { "type": "boolean", "default": false },
+		"sticky": { "type": "boolean", "default": false },
+		"highlightActive": { "type": "boolean", "default": true },
+		"scrollOffset": { "type": "number", "default": 80 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-table-of-contents", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

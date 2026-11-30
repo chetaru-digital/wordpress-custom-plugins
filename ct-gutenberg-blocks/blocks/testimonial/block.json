@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/testimonial",
+	"title": "Testimonial",
+	"category": "chetaru",
+	"icon": "format-quote",
+	"description": "Customer quote with photo, name, role and star rating.",
+	"keywords": [ "review", "quote", "feedback", "rating", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"quote": { "type": "string", "default": "" },
+		"name": { "type": "string", "default": "" },
+		"role": { "type": "string", "default": "" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"rating": { "type": "number", "default": 5 },
+		"textAlign": { "type": "string", "default": "left" },
+		"cardStyle": { "type": "string", "default": "card" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-testimonial",
+	"render": "file:./render.php"
+}

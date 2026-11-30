@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/tab",
+	"title": "Tab",
+	"category": "chetaru",
+	"icon": "media-default",
+	"description": "A single tab panel inside Tabs. Edit its label in the tab bar.",
+	"parent": [ "chetaru/tabs" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

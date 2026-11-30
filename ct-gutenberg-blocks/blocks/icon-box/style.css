@@ -1,0 +1,91 @@
+.ct-icon-box {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	height: 100%;
+	padding: 28px;
+	border-radius: var(--ct-gb-radius);
+}
+.ct-icon-box--card {
+	background-color: var(--ct-gb-surface);
+	border: 1px solid var(--ct-gb-border);
+	box-shadow: var(--ct-gb-shadow);
+}
+.ct-icon-box--bordered {
+	border: 1px solid var(--ct-gb-border);
+}
+.ct-icon-box--plain {
+	padding: 0;
+}
+.ct-icon-box--left {
+	flex-direction: row;
+	align-items: flex-start;
+}
+.ct-icon-box.has-text-align-center {
+	text-align: center;
+	align-items: center;
+}
+.ct-icon-box.has-text-align-right {
+	text-align: right;
+	align-items: flex-end;
+}
+
+.ct-icon-box__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--ct-icon-color, var(--ct-gb-primary));
+}
+.ct-icon-box__icon.is-shape-circle,
+.ct-icon-box__icon.is-shape-square {
+	width: calc(var(--ct-icon-size, 28px) * 2.1);
+	height: calc(var(--ct-icon-size, 28px) * 2.1);
+	background: var(--ct-icon-bg, color-mix(in srgb, var(--ct-gb-primary) 12%, transparent));
+}
+.ct-icon-box__icon.is-shape-circle { border-radius: 50%; }
+.ct-icon-box__icon.is-shape-square { border-radius: calc(var(--ct-gb-radius) * .8); }
+
+.ct-icon-box__title {
+	margin: 0 0 .4em;
+	font-size: 1.2rem;
+	line-height: 1.3;
+}
+.ct-icon-box__text {
+	margin: 0;
+	color: var(--ct-gb-muted);
+}
+.ct-icon-box__link {
+	display: inline-block;
+	margin-top: .8em;
+	font-weight: 600;
+	color: var(--ct-gb-primary);
+	text-decoration: none;
+}
+.ct-icon-box__link:hover { text-decoration: underline; }
+
+/* Whole card clickable. */
+.ct-icon-box__stretched {
+	color: inherit;
+	text-decoration: none;
+}
+.ct-icon-box__stretched::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.ct-icon-box.is-linked {
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.ct-icon-box.is-linked:hover {
+	transform: translateY(-3px);
+}
+.ct-icon-box.is-linked:focus-within {
+	outline: 2px solid var(--ct-gb-primary);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.ct-icon-box.is-linked:hover { transform: none; }
+}

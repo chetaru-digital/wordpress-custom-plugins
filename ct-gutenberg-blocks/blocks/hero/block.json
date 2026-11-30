@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/hero",
+	"title": "Hero",
+	"category": "chetaru",
+	"icon": "cover-image",
+	"description": "Page-top hero banner with background image, overlay, heading, text and buttons.",
+	"keywords": [ "banner", "header", "cover", "intro", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"minHeight": { "type": "string", "default": "70vh" },
+		"contentWidth": { "type": "string", "default": "760px" },
+		"textAlign": { "type": "string", "default": "center" },
+		"verticalAlign": { "type": "string", "default": "center" },
+		"bgImageId": { "type": "number", "default": 0 },
+		"bgImageUrl": { "type": "string", "default": "" },
+		"bgPosition": { "type": "string", "default": "center center" },
+		"bgFixed": { "type": "boolean", "default": false },
+		"overlayColor": { "type": "string", "default": "#0f172a" },
+		"overlayOpacity": { "type": "number", "default": 60 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "gradients": true, "link": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-hero", "ct-gb-buttons" ],
+	"render": "file:./render.php"
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/team-member",
+	"title": "Team Member",
+	"category": "chetaru",
+	"icon": "businessperson",
+	"description": "Profile card with photo, name, role, short bio and social links.",
+	"keywords": [ "team", "staff", "person", "profile", "author", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageShape": { "type": "string", "default": "rounded" },
+		"name": { "type": "string", "default": "" },
+		"role": { "type": "string", "default": "" },
+		"bio": { "type": "string", "default": "" },
+		"textAlign": { "type": "string", "default": "center" },
+		"email": { "type": "string", "default": "" },
+		"linkedin": { "type": "string", "default": "" },
+		"xSocial": { "type": "string", "default": "" },
+		"facebook": { "type": "string", "default": "" },
+		"instagram": { "type": "string", "default": "" },
+		"youtube": { "type": "string", "default": "" },
+		"website": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-team-member",
+	"render": "file:./render.php"
+}

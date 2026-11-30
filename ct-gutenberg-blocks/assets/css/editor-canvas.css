@@ -1,0 +1,56 @@
+/* Editor canvas helpers — never loaded on the frontend. */
+
+/* Accordion: show every item expanded while editing. */
+.ct-accordion__item.is-editor .ct-accordion__header {
+	cursor: text;
+}
+
+/* Tabs: editable labels + add button. */
+.ct-tabs__nav .ct-tabs__tab {
+	cursor: pointer;
+}
+.ct-tabs__nav .ct-tabs__add {
+	align-self: center;
+	margin-left: 4px;
+}
+
+/* Pricing features textarea. */
+.ct-pricing__features-input {
+	width: 100%;
+	min-height: 120px;
+	font: inherit;
+	padding: 8px;
+	border: 1px dashed var(--ct-gb-border, #ccc);
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+}
+
+/* Previews rendered with ServerSideRender. */
+.ct-gb-ssr-placeholder {
+	padding: 16px;
+	border: 1px dashed #ccc;
+	border-radius: 6px;
+	font-size: 13px;
+	color: #757575;
+	text-align: center;
+}
+
+/* Table of contents preview + inline heading picker. */
+.ct-toc__item.is-off .ct-toc__link {
+	opacity: .4;
+	text-decoration: line-through;
+}
+.ct-toc__pick {
+	margin: 0 8px 0 0;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.ct-toc__list--preview .ct-toc__link {
+	cursor: default;
+}
+.ct-toc__preview-empty {
+	margin: 0;
+	font-size: 13px;
+	opacity: .7;
+}

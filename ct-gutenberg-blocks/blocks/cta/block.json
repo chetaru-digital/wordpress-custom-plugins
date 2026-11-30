@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/cta",
+	"title": "Call to Action",
+	"category": "chetaru",
+	"icon": "megaphone",
+	"description": "Highlighted call-to-action panel with heading, text and buttons — stacked or inline.",
+	"keywords": [ "cta", "banner", "promo", "signup", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"layout": { "type": "string", "default": "stacked" },
+		"textAlign": { "type": "string", "default": "center" },
+		"bgImageId": { "type": "number", "default": 0 },
+		"bgImageUrl": { "type": "string", "default": "" },
+		"bgPosition": { "type": "string", "default": "center center" },
+		"bgFixed": { "type": "boolean", "default": false },
+		"overlayColor": { "type": "string", "default": "" },
+		"overlayOpacity": { "type": "number", "default": 50 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "gradients": true, "link": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-cta", "ct-gb-buttons" ],
+	"render": "file:./render.php"
+}

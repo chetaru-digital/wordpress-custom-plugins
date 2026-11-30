@@ -8,7 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Sanitization helpers
 // ---------------------------------------------------------------------------
 
-function wfsp_sanitize_html_template( string $input ): string {
+// Sanitize callbacks stay untyped: options.php passes null for missing/unchecked fields.
+function wfsp_sanitize_html_template( $input ): string {
+    $input = is_scalar( $input ) ? (string) $input : '';
     $allowed_tags = [
         'a'      => [ 'href' => true, 'title' => true, 'class' => true, 'style' => true, 'rel' => true, 'target' => true ],
         'br'     => [],
@@ -31,10 +33,11 @@ function wfsp_sanitize_html_template( string $input ): string {
     return wp_kses( $input, $allowed_tags );
 }
 
-function wfsp_sanitize_numeric_csv( string $input ): string {
-    return preg_replace( '/[^0-9,]/', '', $input );
+function wfsp_sanitize_numeric_csv( $input ): string {
+    return preg_replace( '/[^0-9,]/', '', is_scalar( $input ) ? (string) $input : '' );
 }
 
-function wfsp_sanitize_binary_flag( string $input ): string {
-    return preg_replace( '/[^01]/', '', $input );
+// Unchecked checkboxes arrive as null -> stored as '0'.
+function wfsp_sanitize_binary_flag( $input ): string {
+    return '1' === ( is_scalar( $input ) ? (string) $input : '' ) ? '1' : '0';
 }

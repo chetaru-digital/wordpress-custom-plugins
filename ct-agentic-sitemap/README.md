@@ -59,7 +59,7 @@ The plugin registers four custom endpoints using WordPress rewrite rules:
 All endpoints:
 - Send `Cache-Control: max-age=3600` (1 hour)
 - Support both trailing-slash and non-trailing-slash variants
-- Use `agentic_sitemap_get_site_url()` to build URLs from the request's HTTP host (not the database `siteurl` option), so staging sites show the staging domain
+- Use `agentic_sitemap_get_site_url()` to build URLs from `home_url()`. The request Host header is only used when it is on the `agentic_sitemap_allowed_hosts` allow-list (prevents host-header injection / cache poisoning)
 
 ## Constants & Functions
 
@@ -67,11 +67,11 @@ All endpoints:
 ```php
 AGENTIC_SITEMAP_DIR       // Absolute filesystem path to plugin directory
 AGENTIC_SITEMAP_URL       // Web-accessible URL to plugin directory
-AGENTIC_SITEMAP_VERSION   // Plugin version string ('1.0.0')
+AGENTIC_SITEMAP_VERSION   // Plugin version string ('1.2.0')
 ```
 
 **Public Functions** (defined in `includes/rewrites.php`):
-- `agentic_sitemap_get_site_url( $path = '' )` — Builds a full URL from the current HTTP request scheme and host, plus an optional path.
+- `agentic_sitemap_get_site_url( $path = '' )` — Builds a full URL from `home_url()` plus an optional path. Filter `agentic_sitemap_allowed_hosts` (array of hostnames) to let extra hosts, e.g. a staging domain, appear in generated URLs.
 
 ## WordPress Hooks
 
@@ -263,9 +263,9 @@ In `llms-full.txt`:
 - **Solution:** Remove `wp-content/plugins/chetaru-agentic-sitemap/` (via FTP if the admin is unreachable), then reactivate `ct-agentic-sitemap`
 
 ### Wrong domain shown in discovery files
-- **Cause:** The plugin uses the HTTP host of the request, not the stored `siteurl` option
+- **Cause:** Since 1.2.0 URLs come from the WordPress Address (`home_url()`), not the request Host header
 - **Verification:** The admin page (`Settings > Agentic Sitemap`) shows the current domain at the top
-- **Staging:** Staging sites show the staging domain; this is intentional
+- **Staging:** To show a staging domain, allow it: `add_filter( 'agentic_sitemap_allowed_hosts', fn( $h ) => array_merge( $h, [ 'staging.example.com' ] ) );`
 
 ### Yoast SEO serves a different llms.txt
 - **Cause:** Yoast's own llms.txt feature is enabled

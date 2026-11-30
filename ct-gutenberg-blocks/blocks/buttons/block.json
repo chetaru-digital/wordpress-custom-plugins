@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/buttons",
+	"title": "Buttons",
+	"category": "chetaru",
+	"icon": "button",
+	"description": "A row of styled buttons with icons.",
+	"keywords": [ "button", "link", "cta", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"justify": { "type": "string", "default": "left" },
+		"stackOnMobile": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-buttons",
+	"render": "file:./render.php"
+}

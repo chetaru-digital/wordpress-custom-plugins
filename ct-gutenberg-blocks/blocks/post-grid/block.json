@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/post-grid",
+	"title": "Post Grid",
+	"category": "chetaru",
+	"icon": "grid-view",
+	"description": "Grid of posts (or any public post type) filtered by category, with image, date, excerpt and read-more.",
+	"keywords": [ "posts", "blog", "latest", "news", "query", "loop", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"postType": { "type": "string", "default": "post" },
+		"categories": { "type": "array", "default": [], "items": { "type": "number" } },
+		"count": { "type": "number", "default": 6 },
+		"offset": { "type": "number", "default": 0 },
+		"columns": { "type": "number", "default": 3 },
+		"orderBy": { "type": "string", "default": "date" },
+		"order": { "type": "string", "default": "desc" },
+		"excludeCurrent": { "type": "boolean", "default": true },
+		"showImage": { "type": "boolean", "default": true },
+		"imageRatio": { "type": "string", "default": "16/10" },
+		"showDate": { "type": "boolean", "default": true },
+		"showCategory": { "type": "boolean", "default": true },
+		"showExcerpt": { "type": "boolean", "default": true },
+		"excerptLength": { "type": "number", "default": 20 },
+		"showReadMore": { "type": "boolean", "default": true },
+		"readMoreText": { "type": "string", "default": "Read more" },
+		"titleTag": { "type": "string", "default": "h3" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "ct-gb-post-grid", "ct-gb-editor-canvas" ],
+	"render": "file:./render.php"
+}

@@ -1,0 +1,101 @@
+.ct-accordion {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.ct-accordion--divided {
+	gap: 0;
+	border-top: 1px solid var(--ct-gb-border);
+}
+
+.ct-accordion__item {
+	margin: 0;
+}
+.ct-accordion--boxed .ct-accordion__item {
+	border: 1px solid var(--ct-gb-border);
+	border-radius: var(--ct-gb-radius);
+	background-color: var(--ct-gb-surface);
+	overflow: hidden;
+}
+.ct-accordion--divided .ct-accordion__item {
+	border-bottom: 1px solid var(--ct-gb-border);
+}
+
+.ct-accordion__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 22px;
+	cursor: pointer;
+	list-style: none;
+	font-family: var(--ct-gb-font-heading, inherit);
+	font-weight: 600;
+	font-size: 1.05rem;
+	line-height: 1.4;
+}
+.ct-accordion--divided .ct-accordion__header {
+	padding-inline: 0;
+}
+.ct-accordion__header::-webkit-details-marker {
+	display: none;
+}
+.ct-accordion__header:focus-visible {
+	outline: 2px solid var(--ct-gb-primary);
+	outline-offset: -2px;
+}
+.ct-accordion__title {
+	flex: 1;
+}
+
+/* Icons (pure CSS). */
+.ct-accordion__icon {
+	position: relative;
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	color: var(--ct-gb-primary);
+	transition: transform .2s ease;
+}
+.ct-accordion--icon-chevron .ct-accordion__icon::before {
+	content: "";
+	position: absolute;
+	inset: 1px 3px 4px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+.ct-accordion--icon-chevron .ct-accordion__item[open] > .ct-accordion__header .ct-accordion__icon {
+	transform: rotate(180deg);
+}
+.ct-accordion--icon-plus .ct-accordion__icon::before,
+.ct-accordion--icon-plus .ct-accordion__icon::after {
+	content: "";
+	position: absolute;
+	top: 6px;
+	left: 0;
+	width: 14px;
+	height: 2px;
+	background: currentColor;
+	transition: transform .2s ease;
+}
+.ct-accordion--icon-plus .ct-accordion__icon::after {
+	transform: rotate(90deg);
+}
+.ct-accordion--icon-plus .ct-accordion__item[open] > .ct-accordion__header .ct-accordion__icon::after {
+	transform: rotate(0deg);
+}
+
+.ct-accordion__content {
+	padding: 0 22px 20px;
+}
+.ct-accordion--divided .ct-accordion__content {
+	padding-inline: 0;
+}
+.ct-accordion__content > :first-child { margin-top: 0; }
+.ct-accordion__content > :last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ct-accordion__icon,
+	.ct-accordion__icon::after { transition: none; }
+}

@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chetaru/icon-box",
+	"title": "Icon Box",
+	"category": "chetaru",
+	"icon": "star-filled",
+	"description": "Feature card with an icon, title, text and optional link.",
+	"keywords": [ "feature", "service", "card", "icon", "chetaru" ],
+	"textdomain": "ct-gutenberg-blocks",
+	"attributes": {
+		"icon": { "type": "string", "default": "bolt" },
+		"iconSize": { "type": "number", "default": 28 },
+		"iconShape": { "type": "string", "default": "circle" },
+		"iconColor": { "type": "string", "default": "" },
+		"iconBackground": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "top" },
+		"textAlign": { "type": "string", "default": "left" },
+		"cardStyle": { "type": "string", "default": "card" },
+		"title": { "type": "string", "default": "" },
+		"titleTag": { "type": "string", "default": "h3" },
+		"text": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ct-gb-icon-box",
+	"render": "file:./render.php"
+}
