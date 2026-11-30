@@ -4,7 +4,7 @@
  * Description:          Disables all WooCommerce features not needed in catalogue-only mode.
  *                       Strips frontend assets, backend widgets, emails, REST API, sessions,
  *                       cart fragments, payment gateways, and WooCommerce admin noise.
- * Version:              1.2.0
+ * Version:              1.2.1
  * Update URI:           https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author:               Chetaru Team
  * Author URI:           https://www.chetaru.com/

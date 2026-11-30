@@ -236,6 +236,31 @@ test( 'updater: "View details" popup is filled for our slug, with manifest text 
 	assert_true( false !== strpos( $info->sections['changelog'], '/releases/tag/plugins-2026.12.01-1000' ), 'links release' );
 } );
 
+test( 'updater: an INACTIVE Chetaru plugin (not registered) is updated via its Update URI', function () use ( $updater_release ) {
+	updater_http( 200, array( 'ct-gutenberg-blocks' => array( 'version' => '9.0.0', 'download_url' => $updater_release . 'ct-gutenberg-blocks-9.0.0.zip' ) ) );
+	$ours = array( 'UpdateURI' => 'https://github.com/' . Chetaru_Plugin_Updater::REPO . '/' );
+	$u    = apply_filters( 'update_plugins_github.com', false, $ours, 'ct-gutenberg-blocks/ct-gutenberg-blocks.php', array() );
+	assert_same( '9.0.0', $u['version'] );
+	assert_same( 'ct-gutenberg-blocks', $u['slug'] );
+	// Another vendor's github.com plugin, or a missing header, is not ours.
+	$theirs = array( 'UpdateURI' => 'https://github.com/someone-else/ct-gutenberg-blocks' );
+	assert_same( false, apply_filters( 'update_plugins_github.com', false, $theirs, 'ct-gutenberg-blocks/ct-gutenberg-blocks.php', array() ) );
+	assert_same( false, apply_filters( 'update_plugins_github.com', false, null, 'ct-gutenberg-blocks/ct-gutenberg-blocks.php', array() ) );
+	assert_same( false, apply_filters( 'update_plugins_github.com', false, $ours, 'single-file.php', array() ) );
+} );
+
+test( 'updater: "View details" works for an installed-but-inactive Chetaru plugin only', function () use ( $updater_release ) {
+	updater_http( 200, array( 'ct-gutenberg-blocks' => array( 'version' => '9.0.0', 'download_url' => $updater_release . 'ct-gutenberg-blocks-9.0.0.zip' ) ) );
+	$args = (object) array( 'slug' => 'ct-gutenberg-blocks' );
+	WP_Stub::$installed = array();
+	assert_same( false, apply_filters( 'plugins_api', false, 'plugin_information', $args ), 'not installed' );
+	WP_Stub::$installed = array( 'ct-gutenberg-blocks/ct-gutenberg-blocks.php' => array( 'UpdateURI' => 'https://github.com/' . Chetaru_Plugin_Updater::REPO ) );
+	assert_same( '9.0.0', apply_filters( 'plugins_api', false, 'plugin_information', $args )->version );
+	WP_Stub::$installed = array( 'ct-gutenberg-blocks/ct-gutenberg-blocks.php' => array( 'UpdateURI' => '' ) );
+	assert_same( false, apply_filters( 'plugins_api', false, 'plugin_information', $args ), 'no Update URI' );
+	WP_Stub::$installed = array();
+} );
+
 // ---------------------------------------------------------------------------
 // ct-wc-catalogue-mode
 // ---------------------------------------------------------------------------

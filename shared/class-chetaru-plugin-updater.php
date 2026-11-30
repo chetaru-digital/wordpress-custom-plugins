@@ -75,10 +75,19 @@ if ( ! class_exists( 'Chetaru_Plugin_Updater', false ) ) {
 		 * @return mixed
 		 */
 		public static function check_update( $update, $plugin_data = array(), $plugin_file = '' ) {
-			if ( ! is_string( $plugin_file ) || ! isset( self::$plugins[ $plugin_file ] ) ) {
+			if ( ! is_string( $plugin_file ) || '' === $plugin_file ) {
 				return $update;
 			}
-			$slug = self::$plugins[ $plugin_file ];
+			// Active plugins registered themselves; inactive ones are recognised by their Update URI header,
+			// so a deactivated Chetaru plugin still gets updates while any other Chetaru plugin is active.
+			$uri = is_array( $plugin_data ) && isset( $plugin_data['UpdateURI'] ) ? (string) $plugin_data['UpdateURI'] : '';
+			if ( ! isset( self::$plugins[ $plugin_file ] ) && ! self::is_our_uri( $uri ) ) {
+				return $update;
+			}
+			$slug = dirname( $plugin_file );
+			if ( '.' === $slug ) {
+				return $update; // Single-file plugins are never ours.
+			}
 			$info = self::info( $slug );
 			if ( ! $info ) {
 				return $update;
@@ -108,7 +117,7 @@ if ( ! class_exists( 'Chetaru_Plugin_Updater', false ) ) {
 				return $result;
 			}
 			$slug = (string) $args->slug;
-			if ( ! in_array( $slug, self::$plugins, true ) ) {
+			if ( ! in_array( $slug, self::$plugins, true ) && ! self::is_installed_inactive( $slug ) ) {
 				return $result;
 			}
 			$info = self::info( $slug );
@@ -134,6 +143,34 @@ if ( ! class_exists( 'Chetaru_Plugin_Updater', false ) ) {
 					'changelog'   => '<p><a href="' . esc_url( $release ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( 'Release notes on GitHub' ) . '</a></p>',
 				),
 			);
+		}
+
+		/**
+		 * Whether an Update URI header points at our repository.
+		 *
+		 * @param string $uri Header value.
+		 * @return bool
+		 */
+		private static function is_our_uri( $uri ) {
+			return '' !== $uri && untrailingslashit( strtolower( trim( $uri ) ) ) === strtolower( 'https://github.com/' . self::REPO );
+		}
+
+		/**
+		 * Whether an installed (but not registered, i.e. inactive) plugin in folder $slug declares our Update URI.
+		 *
+		 * @param string $slug Plugin folder name.
+		 * @return bool
+		 */
+		private static function is_installed_inactive( $slug ) {
+			if ( ! function_exists( 'get_plugins' ) ) {
+				return false; // Only loaded in wp-admin, which is where "View details" is requested.
+			}
+			foreach ( get_plugins() as $file => $data ) {
+				if ( dirname( $file ) === $slug && self::is_our_uri( isset( $data['UpdateURI'] ) ? (string) $data['UpdateURI'] : '' ) ) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/** Forget the cached manifest so the next update check fetches it again. */

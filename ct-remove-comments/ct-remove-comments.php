@@ -3,7 +3,7 @@
  * Plugin Name:  Remove Comments
  * Plugin URI:   https://www.chetaru.com/
  * Description:  Fully disables comments site-wide — no forms, no feeds, no admin UI.
- * Version:      1.2.0
+ * Version:      1.2.1
  * Update URI:   https://github.com/chetaru-digital/wordpress-custom-plugins
  * Author:       Chetaru Team
  * Author URI:   https://www.chetaru.com/

@@ -19,6 +19,7 @@ final class WP_Stub {
 	public static $transients = array();
 	public static $http       = null;
 	public static $http_log   = array();
+	public static $installed  = array(); // get_plugins(): file => headers.
 
 	public static function reset_hooks() {
 		self::$filters = array();
@@ -76,6 +77,7 @@ function plugin_dir_path( $file ) { return rtrim( dirname( $file ), '/\\' ) . '/
 function plugin_dir_url( $file ) { return WP_Stub::$home . '/wp-content/plugins/' . basename( dirname( $file ) ) . '/'; }
 function current_user_can( $cap ) { return in_array( $cap, WP_Stub::$caps, true ); }
 function get_option( $name, $default = false ) { return WP_Stub::$options[ $name ] ?? $default; }
+function get_plugins() { return WP_Stub::$installed; }
 function plugin_basename( $file ) { return basename( dirname( $file ) ) . '/' . basename( $file ); }
 
 // ---- Transients + HTTP (set WP_Stub::$http to the response the next wp_remote_get returns) ----
