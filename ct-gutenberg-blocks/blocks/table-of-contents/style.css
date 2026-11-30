@@ -100,3 +100,40 @@
 		scroll-behavior: smooth;
 	}
 }
+
+/* Layout "Sidebar + content": .toc-wrapper > .left (TOC) + .right (page content). */
+.ct-toc-layout {
+	--ct-toc-gap: 40px;
+	display: grid;
+	grid-template-columns: var(--ct-toc-sidebar-width, 280px) minmax(0, 1fr);
+	gap: var(--ct-toc-gap);
+	align-items: stretch;
+}
+/* Sticky: the .left column sticks, so it still works if a theme repositions the nav itself. */
+.ct-toc-layout.is-sticky > .ct-toc-layout__sidebar {
+	position: sticky;
+	top: calc(var(--ct-toc-offset, 80px) - 40px);
+	align-self: start;
+}
+.ct-toc-layout > * {
+	box-sizing: border-box;
+	min-width: 0;
+}
+.ct-toc-layout__content > :first-child {
+	margin-top: 0;
+}
+.ct-toc-layout__content > :last-child {
+	margin-bottom: 0;
+}
+/* Phones/tablets: stack, TOC first. */
+@media (max-width: 781px) {
+	.ct-toc-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+	.ct-toc-layout.is-sticky > .ct-toc-layout__sidebar,
+	.ct-toc-layout .ct-toc.is-sticky {
+		position: static;
+		max-height: none;
+	}
+}

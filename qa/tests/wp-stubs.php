@@ -107,6 +107,16 @@ function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolo
 function sanitize_text_field( $s ) { return trim( strip_tags( (string) $s ) ); }
 function sanitize_hex_color( $c ) { return preg_match( '/^#([A-Fa-f0-9]{3}){1,2}$/', (string) $c ) ? $c : null; }
 function wp_kses( $s, $allowed ) { return strip_tags( (string) $s, '<' . implode( '><', array_keys( $allowed ) ) . '>' ); }
+function wp_strip_all_tags( $s ) { return trim( strip_tags( (string) $s ) ); }
+function wp_json_encode( $v ) { return json_encode( $v ); }
+// Blocks: block-support attributes are not simulated, only our own class/style/extra attributes.
+function get_block_wrapper_attributes( $extra = array() ) {
+	$out = array();
+	foreach ( $extra as $k => $v ) {
+		$out[] = $k . '="' . esc_attr( $v ) . '"';
+	}
+	return implode( ' ', $out );
+}
 function shortcode_atts( $pairs, $atts ) {
 	$atts = (array) $atts;
 	$out  = array();

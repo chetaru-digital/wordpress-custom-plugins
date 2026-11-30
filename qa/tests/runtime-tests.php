@@ -68,6 +68,37 @@ test( 'gutenberg-blocks: unknown block slugs in stored value are dropped', funct
 	$out = chetaru_gb_sanitize_settings( array( 'disabled_blocks' => array( 'hero', '<script>', 'nope' ) ) );
 	assert_same( array( 'hero' ), $out['disabled_blocks'] );
 } );
+/** Render the TOC block's render.php the way WordPress does (block render file scope). */
+function gb_render_toc( array $attributes, $content = '' ) {
+	ob_start();
+	include dirname( __DIR__, 2 ) . '/ct-gutenberg-blocks/blocks/table-of-contents/render.php';
+	return ob_get_clean();
+}
+
+test( 'gutenberg-blocks: TOC default layout is a bare <nav> and ignores inner content', function () {
+	$out = gb_render_toc( array(), '<p>hidden</p>' );
+	assert_true( (bool) preg_match( '#^<nav [^>]*class="ct-gb ct-toc"[^>]*>.*</nav>$#s', $out ), 'bare nav: ' . $out );
+	assert_true( false === strpos( $out, 'hidden' ), 'inner content not printed without the sidebar layout' );
+	assert_true( false === strpos( $out, 'toc-wrapper' ), 'no layout wrapper' );
+} );
+
+test( 'gutenberg-blocks: TOC sidebar layout wraps .left nav and .right content', function () {
+	$out = gb_render_toc( array( 'layout' => 'sidebar', 'sidebarWidth' => 9999, 'title' => 'A "quoted" <b>title</b>' ), '<p>Body</p>' );
+	assert_true( (bool) preg_match( '#^<div class="toc-wrapper ct-toc-layout" style="--ct-toc-sidebar-width:600px;--ct-toc-offset:80px;"><div class="left ct-toc-layout__sidebar"><nav class="ct-gb ct-toc[^"]*"[^>]*>.*</nav></div><div class="right ct-toc-layout__content"><p>Body</p></div></div>$#s', $out ), 'structure: ' . $out );
+	assert_true( false !== strpos( $out, 'aria-label="A &quot;quoted&quot; title"' ), 'nav attributes escaped' );
+	assert_true( false !== strpos( $out, '<!--ct-toc-items:2,3:auto:-->' ), 'marker still inside nav' );
+} );
+
+test( 'gutenberg-blocks: TOC sticky sidebar layout marks the wrapper (the .left column sticks)', function () {
+	$out = gb_render_toc( array( 'layout' => 'sidebar', 'sticky' => true ), '' );
+	assert_true( 0 === strpos( $out, '<div class="toc-wrapper ct-toc-layout is-sticky"' ), $out );
+} );
+
+test( 'gutenberg-blocks: TOC unknown layout value falls back to plain nav', function () {
+	$out = gb_render_toc( array( 'layout' => '"><script>' ), '<p>x</p>' );
+	assert_true( 0 === strpos( $out, '<nav ' ) && false === strpos( $out, '<script>' ), $out );
+} );
+
 
 // ---------------------------------------------------------------------------
 // ct-agentic-sitemap

@@ -3,7 +3,7 @@
 	const { __ } = wp.i18n;
 	const { Fragment } = wp.element;
 	const { useSelect, useDispatch } = wp.data;
-	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
+	const { useBlockProps, useInnerBlocksProps, InnerBlocks, InspectorControls, RichText } = wp.blockEditor;
 	const { PanelBody, ToggleControl, CheckboxControl, BaseControl, RangeControl, RadioControl, Button, Flex } = wp.components;
 
 	/** Collect core/heading blocks (recursively) as a JSON string, so useSelect stays stable. */
@@ -39,7 +39,7 @@
 		return s;
 	}
 
-	function Edit( { attributes: a, setAttributes, isSelected } ) {
+	function Edit( { attributes: a, setAttributes, isSelected, clientId } ) {
 		const all = JSON.parse( useSelect( collectHeadings, [] ) ).filter( ( h ) => h.text && ! h.excludedByClass );
 		const { updateBlockAttributes, selectBlock } = useDispatch( 'core/block-editor' );
 		const manual = a.mode === 'manual';
@@ -114,14 +114,82 @@
 				? __( 'No headings on this page yet.', T )
 				: __( 'No headings of the selected levels on this page yet.', T ) );
 
-		const blockProps = useBlockProps( {
-			className: 'ct-gb ct-toc' + ( a.numbered ? ' is-numbered' : '' ),
+		const sidebar = a.layout === 'sidebar';
+		const tocClass = 'ct-gb ct-toc' + ( a.numbered ? ' is-numbered' : '' );
+		const width = Math.max( 160, Math.min( 600, a.sidebarWidth || 280 ) );
+		// Sidebar layout: block supports go on the outer .toc-wrapper (as on the front end).
+		const blockProps = useBlockProps( sidebar
+			? { className: 'toc-wrapper ct-toc-layout' + ( a.sticky ? ' is-sticky' : '' ), style: { '--ct-toc-sidebar-width': width + 'px', '--ct-toc-offset': a.scrollOffset + 'px' } }
+			: { className: tocClass } );
+		// Inner blocks = the right-hand content. Only seeded with a template in sidebar layout.
+		const innerProps = useInnerBlocksProps( { className: 'right ct-toc-layout__content' }, {
+			template: sidebar ? [ [ 'core/paragraph', { placeholder: __( 'Page content goes here…', T ) } ] ] : undefined,
 		} );
+		const innerCount = useSelect( ( select ) => select( 'core/block-editor' ).getBlockCount( clientId ), [ clientId ] );
+
+		const navInner = [
+			el( RichText, {
+				tagName: 'div',
+				className: 'ct-toc__title',
+				value: a.title,
+				onChange: ( v ) => setAttributes( { title: v } ),
+				placeholder: __( 'Table of Contents', T ),
+				allowedFormats: [],
+			} ),
+			// Selected: show every candidate with an inline checkbox. Otherwise: the TOC as visitors see it.
+			( isSelected ? candidates : shown ).length
+				? el( 'ol', { className: 'ct-toc__list ct-toc__list--preview' },
+					( isSelected ? candidates : shown ).map( ( h ) => {
+						const on = isIncluded( h );
+						return el( 'li', {
+							key: h.clientId,
+							className: 'ct-toc__item' + ( on ? '' : ' is-off' ),
+							style: { marginLeft: ( h.level - min ) * 18 + 'px' },
+						},
+						isSelected && el( 'input', {
+							type: 'checkbox',
+							className: 'ct-toc__pick',
+							checked: on,
+							'aria-label': h.text,
+							onChange: ( e ) => setIncluded( [ h ], e.target.checked ),
+						} ),
+						el( 'span', {
+							className: 'ct-toc__link',
+							title: __( 'Go to heading', T ),
+							onDoubleClick: () => selectBlock( h.clientId ),
+						}, h.text ) );
+					} )
+				)
+				: el( 'p', { className: 'ct-toc__preview-empty' }, manual
+					? __( 'Select headings in the sidebar (or click this block) to build the table of contents.', T )
+					: __( 'Add headings to this page — they appear here automatically and get anchor links on the live site.', T ) )
+		];
 
 		return el(
 			Fragment,
 			null,
 			el( InspectorControls, null,
+				el( PanelBody, { title: __( 'Layout', T ) },
+					el( ToggleControl, {
+						label: __( 'Sidebar + content layout', T ),
+						help: sidebar
+							? __( 'TOC in a left column, page content in the right column (stacks on mobile).', T )
+							: ( innerCount
+								? __( 'Off: the right-hand content blocks are kept but hidden on the site. Turn on to show them again.', T )
+								: __( 'Wraps the TOC in a left sidebar and adds a right column for the page content.', T ) ),
+						checked: sidebar,
+						onChange: ( v ) => setAttributes( v ? { layout: 'sidebar', sticky: true } : { layout: 'none' } ),
+					} ),
+					sidebar && el( RangeControl, {
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+						label: __( 'Sidebar width (px)', T ),
+						value: width,
+						min: 160,
+						max: 600,
+						onChange: ( v ) => setAttributes( { sidebarWidth: v ?? 280 } ),
+					} )
+				),
 				el( PanelBody, { title: __( 'Headings', T ) },
 					el( RadioControl, {
 						label: __( 'Which headings?', T ),
@@ -174,48 +242,18 @@
 					} )
 				)
 			),
-			el( 'nav', blockProps,
-				el( RichText, {
-					tagName: 'div',
-					className: 'ct-toc__title',
-					value: a.title,
-					onChange: ( v ) => setAttributes( { title: v } ),
-					placeholder: __( 'Table of Contents', T ),
-					allowedFormats: [],
-				} ),
-				// Selected: show every candidate with an inline checkbox. Otherwise: the TOC as visitors see it.
-				( isSelected ? candidates : shown ).length
-					? el( 'ol', { className: 'ct-toc__list ct-toc__list--preview' },
-						( isSelected ? candidates : shown ).map( ( h ) => {
-							const on = isIncluded( h );
-							return el( 'li', {
-								key: h.clientId,
-								className: 'ct-toc__item' + ( on ? '' : ' is-off' ),
-								style: { marginLeft: ( h.level - min ) * 18 + 'px' },
-							},
-							isSelected && el( 'input', {
-								type: 'checkbox',
-								className: 'ct-toc__pick',
-								checked: on,
-								'aria-label': h.text,
-								onChange: ( e ) => setIncluded( [ h ], e.target.checked ),
-							} ),
-							el( 'span', {
-								className: 'ct-toc__link',
-								title: __( 'Go to heading', T ),
-								onDoubleClick: () => selectBlock( h.clientId ),
-							}, h.text ) );
-						} )
-					)
-					: el( 'p', { className: 'ct-toc__preview-empty' }, manual
-						? __( 'Select headings in the sidebar (or click this block) to build the table of contents.', T )
-						: __( 'Add headings to this page — they appear here automatically and get anchor links on the live site.', T ) )
-			)
+			sidebar
+				? el( 'div', blockProps,
+					el( 'div', { className: 'left ct-toc-layout__sidebar' }, el( 'nav', { className: tocClass }, ...navInner ) ),
+					el( 'div', innerProps )
+				)
+				: el( 'nav', blockProps, ...navInner )
 		);
 	}
 
 	wp.blocks.registerBlockType( 'chetaru/table-of-contents', {
 		edit: Edit,
-		save: () => null,
+		// Dynamic block; only the inner (right-hand content) blocks are saved.
+		save: () => el( InnerBlocks.Content ),
 	} );
 } )( window.wp );

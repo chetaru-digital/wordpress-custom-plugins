@@ -19,11 +19,14 @@
 		"startCollapsed": { "type": "boolean", "default": false },
 		"sticky": { "type": "boolean", "default": false },
 		"highlightActive": { "type": "boolean", "default": true },
-		"scrollOffset": { "type": "number", "default": 80 }
+		"scrollOffset": { "type": "number", "default": 80 },
+		"layout": { "type": "string", "default": "none" },
+		"sidebarWidth": { "type": "number", "default": 280 }
 	},
 	"supports": {
 		"html": false,
 		"anchor": true,
+		"align": [ "wide", "full" ],
 		"color": { "background": true, "text": true, "link": true },
 		"spacing": { "padding": true, "margin": [ "top", "bottom" ] },
 		"typography": { "fontSize": true }

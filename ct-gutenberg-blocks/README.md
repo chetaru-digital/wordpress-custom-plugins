@@ -1,6 +1,6 @@
 # Gutenberg Blocks by Chetaru
 
-**Version:** 1.1.1  
+**Version:** 1.2.1  
 **Author:** Chetaru Team  
 **License:** GPL-2.0+  
 **Text Domain:** ct-gutenberg-blocks  
@@ -42,6 +42,7 @@ The plugin only loads the CSS/JS of the blocks a page uses. A page with only an 
 - Adds a readable anchor ID to every heading that doesn't have one (`#information-we-collect`). Duplicate headings get `-2`, `-3`, and IDs you set yourself are kept.
 - Builds the list from the final page HTML, so it also picks up headings from shortcodes or classic content.
 - Options: collapsible, sticky (for sidebars), highlights the section currently in view, and a scroll offset for sticky headers.
+- **Sidebar + content layout** (Layout → *Sidebar + content layout*): the TOC goes in a left column and you add the page content inside the block, in the right column. Markup: `<div class="toc-wrapper ct-toc-layout"><div class="left">…TOC…</div><div class="right">…content…</div></div>`. Sidebar width is adjustable (default 280px); the columns stack on screens under 782px. Turning it on also makes the TOC sticky: the whole `.left` column sticks, so it keeps working even if a theme restyles or repositions the nav.
 - To leave a heading out, add the class `ct-toc-exclude` (Block → Advanced → Additional CSS class).
 
 ## Global settings — `Settings → Chetaru Blocks`
